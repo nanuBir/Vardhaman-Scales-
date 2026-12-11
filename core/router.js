@@ -1,0 +1,58 @@
+// Hash-based router
+import { store } from "./state.js";
+import { checkPermission } from "./permissions.js";
+
+const routes = {
+  "#/": "dashboard",
+  "#/service": "service",
+  "#/inventory": "inventory",
+  "#/sales": "sales",
+  "#/parcels": "parcels",
+  "#/customers": "customers",
+  "#/suppliers": "suppliers",
+  "#/history": "history",
+  "#/reports": "reports",
+  "#/employees": "employees",
+  "#/settings": "settings",
+  "#/engineer": "engineer"
+};
+
+export function initRouter(containerEl) {
+  window.addEventListener("hashchange", () => handleRoute(containerEl));
+  handleRoute(containerEl);
+}
+
+function handleRoute(containerEl) {
+  const hash = window.location.hash || "#/";
+  const routeName = routes[hash] || "dashboard";
+  
+  // Role permission check
+  const state = store.getState();
+  if (!checkPermission(state.role, routeName)) {
+    containerEl.innerHTML = `<div class="card" style="margin:40px; text-align:center;"><h2>Access Denied</h2><p>Your role (${state.role}) does not have permission to view this module.</p></div>`;
+    return;
+  }
+  
+  renderRouteView(routeName, containerEl);
+  setActiveNav(hash);
+}
+
+function renderRouteView(routeName, containerEl) {
+  // Placeholder views for Phase 1 foundation
+  containerEl.innerHTML = `
+    <div class="card">
+      <h2>Module: ${routeName.toUpperCase()}</h2>
+      <p style="margin-top: 10px; color: var(--text-muted);">This module is part of the ShopDesk architecture and will be fully loaded in subsequent phases.</p>
+    </div>
+  `;
+}
+
+function setActiveNav(hash) {
+  document.querySelectorAll(".nav-item, .mobile-nav-item").forEach(el => {
+    if (el.getAttribute("href") === hash) {
+      el.classList.add("active");
+    } else {
+      el.classList.remove("active");
+    }
+  });
+}

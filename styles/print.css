@@ -1,0 +1,27 @@
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+  }
+  .sidebar, .top-header, .mobile-header, .mobile-bottom-nav, .no-print {
+    display: none !important;
+  }
+  .main-content {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+}
+
+.thermal-label {
+  width: 50mm;
+  height: 25mm;
+  padding: 2mm;
+  background: #fff;
+  color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  page-break-after: always;
+  font-size: 10px;
+  font-family: monospace;
+}

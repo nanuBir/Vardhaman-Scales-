@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopDesk — Shop & Service Management</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/base.css">
+  <link rel="stylesheet" href="/styles/layout.css">
+  <link rel="stylesheet" href="/styles/components.css">
+  <link rel="stylesheet" href="/styles/glass.css">
+  <link rel="stylesheet" href="/styles/print.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar glass" id="sidebar">
+      <div class="sidebar-header">
+        <h2 style="font-size: 18px; font-weight: 600; color: var(--accent);">ShopDesk</h2>
+        <button id="sidebar-close" class="btn mobile-only" style="padding: 4px;">✕</button>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#/" class="nav-item"><i data-lucide="layout-dashboard"></i> Dashboard</a>
+        <a href="#/service" class="nav-item"><i data-lucide="wrench"></i> Service Center</a>
+        <a href="#/inventory" class="nav-item"><i data-lucide="package"></i> Inventory</a>
+        <a href="#/sales" class="nav-item"><i data-lucide="shopping-cart"></i> Sales & Billing</a>
+        <a href="#/parcels" class="nav-item"><i data-lucide="truck"></i> Parcels & Dispatch</a>
+        <a href="#/customers" class="nav-item"><i data-lucide="users"></i> Customers</a>
+        <a href="#/suppliers" class="nav-item"><i data-lucide="building-2"></i> Suppliers</a>
+        <a href="#/history" class="nav-item"><i data-lucide="history"></i> History & Search</a>
+        <a href="#/reports" class="nav-item"><i data-lucide="bar-chart-3"></i> Reports</a>
+        <a href="#/employees" class="nav-item"><i data-lucide="user-cog"></i> Employees</a>
+        <a href="#/settings" class="nav-item"><i data-lucide="settings"></i> Settings</a>
+      </nav>
+      <div class="sidebar-footer">
+        <span id="user-role-badge" class="badge badge-success">Owner</span>
+        <button id="theme-toggle" class="btn" title="Toggle Theme" style="padding: 8px;">
+          <i data-lucide="moon"></i>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Mobile Top Header -->
+      <header class="mobile-header glass">
+        <button id="hamburger-btn" class="btn" style="padding: 4px;"><i data-lucide="menu"></i></button>
+        <h1 style="font-size: 16px; font-weight: 600; color: var(--accent);">ShopDesk</h1>
+        <button id="mobile-theme-toggle" class="btn" style="padding: 4px;"><i data-lucide="sun"></i></button>
+      </header>
+
+      <!-- Desktop Top Header -->
+      <header class="top-header glass">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <input type="text" placeholder="Global search (customers, services, IMEI, invoices) [ / ]" style="width: 320px; font-size: 13px;">
+        </div>
+        <div style="display: flex; align-items: center; gap: 16px;">
+          <span id="online-status" class="badge badge-success">Online</span>
+          <span id="current-user-display" style="font-weight: 500; font-size: 14px;">Admin</span>
+        </div>
+      </header>
+
+      <div class="content-body" id="app-view">
+        <!-- Route views rendered here -->
+      </div>
+    </main>
+
+    <!-- Mobile Bottom Nav -->
+    <nav class="mobile-bottom-nav glass">
+      <a href="#/" class="mobile-nav-item active"><i data-lucide="home" size="20"></i><span>Home</span></a>
+      <a href="#/service" class="mobile-nav-item"><i data-lucide="wrench" size="20"></i><span>Service</span></a>
+      <a href="#/service" class="fab-center"><i data-lucide="plus" size="24"></i></a>
+      <a href="#/inventory" class="mobile-nav-item"><i data-lucide="package" size="20"></i><span>Stock</span></a>
+      <a href="#/settings" class="mobile-nav-item"><i data-lucide="menu" size="20"></i><span>More</span></a>
+    </nav>
+  </div>
+
+  <script type="module">
+    import { initTheme, toggleTheme } from "./core/theme.js";
+    import { initRouter } from "./core/router.js";
+    import { store } from "./core/state.js";
+
+    initTheme();
+    lucide.createIcons();
+    initRouter(document.getElementById("app-view"));
+
+    // Theme toggle bindings
+    document.getElementById("theme-toggle").onclick = () => {
+      toggleTheme();
+      lucide.createIcons();
+    };
+    document.getElementById("mobile-theme-toggle").onclick = () => {
+      toggleTheme();
+      lucide.createIcons();
+    };
+
+    // Mobile drawer toggle
+    const sidebar = document.getElementById("sidebar");
+    document.getElementById("hamburger-btn").onclick = () => {
+      sidebar.classList.toggle("open");
+    };
+
+    // Service worker registration
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/sw.js").catch(err => console.log("SW registration failed", err));
+    }
+  </script>
+</body>
+</html>
