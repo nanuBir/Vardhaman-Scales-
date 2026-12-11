@@ -3,6 +3,8 @@ import { store } from "./state.js";
 import { checkPermission } from "./permissions.js";
 import { renderAuthView } from "../features/auth/auth.js";
 import { renderEmployeesView } from "../features/employees/employees.js";
+import { renderServiceView } from "../features/service/service.js";
+import { renderPublicTrackingView } from "../features/tracking-public/tracking.js";
 
 const routes = {
   "#/": "dashboard",
@@ -28,9 +30,16 @@ export function initRouter(containerEl) {
 function handleRoute(containerEl) {
   const hash = window.location.hash || "#/";
   
+  // Public tracking check
+  if (hash.startsWith("#/t/")) {
+    const token = hash.replace("#/t/", "");
+    renderPublicTrackingView(containerEl, token);
+    return;
+  }
+  
   // Auth check
   const state = store.getState();
-  if (!state.user && hash !== "#/auth" && !hash.startsWith("#/t/")) {
+  if (!state.user && hash !== "#/auth") {
     window.location.hash = "#/auth";
     return;
   }
@@ -59,6 +68,10 @@ function handleRoute(containerEl) {
 function renderRouteView(routeName, containerEl) {
   if (routeName === "employees") {
     renderEmployeesView(containerEl);
+    return;
+  }
+  if (routeName === "service") {
+    renderServiceView(containerEl);
     return;
   }
   // Placeholder views for other modules until their phase
