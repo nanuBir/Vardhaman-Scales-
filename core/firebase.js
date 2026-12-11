@@ -1,5 +1,9 @@
 // Firebase Initialization & Core Helpers
-// Modular Firebase v10+ CDN imports can be wired up here or configured via settings.
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+import { getFirestore } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+// Load from localStorage or defaults
 export const firebaseConfig = {
   apiKey: localStorage.getItem("sb_firebase_apiKey") || "",
   authDomain: localStorage.getItem("sb_firebase_authDomain") || "",
@@ -12,3 +16,19 @@ export const firebaseConfig = {
 export function isFirebaseConfigured() {
   return Boolean(firebaseConfig.apiKey && firebaseConfig.projectId);
 }
+
+let app = null;
+let auth = null;
+let db = null;
+
+if (isFirebaseConfigured()) {
+  try {
+    app = initializeApp(firebaseConfig);
+    auth = getAuth(app);
+    db = getFirestore(app);
+  } catch (e) {
+    console.warn("Firebase initialization error:", e);
+  }
+}
+
+export { app, auth, db };

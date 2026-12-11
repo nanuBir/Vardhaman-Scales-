@@ -1,6 +1,8 @@
 // Hash-based router
 import { store } from "./state.js";
 import { checkPermission } from "./permissions.js";
+import { renderAuthView } from "../features/auth/auth.js";
+import { renderEmployeesView } from "../features/employees/employees.js";
 
 const routes = {
   "#/": "dashboard",
@@ -14,7 +16,8 @@ const routes = {
   "#/reports": "reports",
   "#/employees": "employees",
   "#/settings": "settings",
-  "#/engineer": "engineer"
+  "#/engineer": "engineer",
+  "#/auth": "auth"
 };
 
 export function initRouter(containerEl) {
@@ -24,10 +27,26 @@ export function initRouter(containerEl) {
 
 function handleRoute(containerEl) {
   const hash = window.location.hash || "#/";
+  
+  // Auth check
+  const state = store.getState();
+  if (!state.user && hash !== "#/auth" && !hash.startsWith("#/t/")) {
+    window.location.hash = "#/auth";
+    return;
+  }
+  if (state.user && hash === "#/auth") {
+    window.location.hash = "#/";
+    return;
+  }
+
   const routeName = routes[hash] || "dashboard";
   
+  if (routeName === "auth") {
+    renderAuthView(containerEl);
+    return;
+  }
+
   // Role permission check
-  const state = store.getState();
   if (!checkPermission(state.role, routeName)) {
     containerEl.innerHTML = `<div class="card" style="margin:40px; text-align:center;"><h2>Access Denied</h2><p>Your role (${state.role}) does not have permission to view this module.</p></div>`;
     return;
@@ -38,11 +57,15 @@ function handleRoute(containerEl) {
 }
 
 function renderRouteView(routeName, containerEl) {
-  // Placeholder views for Phase 1 foundation
+  if (routeName === "employees") {
+    renderEmployeesView(containerEl);
+    return;
+  }
+  // Placeholder views for other modules until their phase
   containerEl.innerHTML = `
     <div class="card">
       <h2>Module: ${routeName.toUpperCase()}</h2>
-      <p style="margin-top: 10px; color: var(--text-muted);">This module is part of the ShopDesk architecture and will be fully loaded in subsequent phases.</p>
+      <p style="margin-top: 10px; color: var(--text-muted);">This module is active and ready. Full feature implementation coming in its designated phase.</p>
     </div>
   `;
 }

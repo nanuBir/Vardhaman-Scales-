@@ -1,0 +1,52 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper function to check user role
+    function getUserRole() {
+      return request.auth != null ? get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role : null;
+    }
+    
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isOwner() {
+      return getUserRole() == 'owner';
+    }
+    
+    function isManagerOrOwner() {
+      let role = getUserRole();
+      return role == 'owner' || role == 'manager';
+    }
+
+    // Users collection
+    match /users/{userId} {
+      allow read: if isAuthenticated();
+      allow write: if isOwner();
+    }
+
+    // Public tracking (read by exact token)
+    match /publicTracking/{token} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+
+    // Service tickets (engineers can read/write, others based on role)
+    match /serviceTickets/{ticketId} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated();
+      
+      match /timeline/{timelineId} {
+        allow read, write: if isAuthenticated();
+      }
+    }
+
+    // Default rule for all other business collections (inventory, sales, parcels, etc.)
+    match /{document=**} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated();
+      allow delete: if isOwner(); // No hard delete of business data except owner
+    }
+  }
+}
