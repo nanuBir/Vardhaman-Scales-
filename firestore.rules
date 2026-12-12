@@ -2,7 +2,6 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     
-    // Helper function to check user role
     function getUserRole() {
       return request.auth != null ? get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role : null;
     }
@@ -24,19 +23,16 @@ service cloud.firestore {
       return getUserRole() == 'engineer';
     }
 
-    // Users collection
     match /users/{userId} {
       allow read: if isAuthenticated();
       allow write: if isOwner();
     }
 
-    // Public tracking (read by exact token)
     match /publicTracking/{token} {
       allow read: if true;
       allow write: if isAuthenticated();
     }
 
-    // Service tickets (engineers can read and update only allowed fields)
     match /serviceTickets/{ticketId} {
       allow read: if isAuthenticated();
       allow create: if isAuthenticated() && !isEngineer();
@@ -51,7 +47,34 @@ service cloud.firestore {
       }
     }
 
-    // Default rule for all other business collections (inventory, sales, parcels, etc.)
+    // Products (engineers read-only, no deletes)
+    match /products/{productId} {
+      allow read: if isAuthenticated();
+      allow create, update: if isAuthenticated() && !isEngineer();
+      allow delete: if false;
+    }
+
+    // Purchases
+    match /purchases/{purchaseId} {
+      allow read: if isAuthenticated();
+      allow create, update: if isAuthenticated() && !isEngineer();
+      allow delete: if false;
+    }
+
+    // Stock Movements
+    match /stockMovements/{movementId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated();
+      allow delete: if false;
+    }
+
+    // Serials
+    match /serials/{serialId} {
+      allow read: if isAuthenticated();
+      allow create, update: if isAuthenticated();
+      allow delete: if false;
+    }
+
     match /{document=**} {
       allow read: if isAuthenticated();
       allow write: if isAuthenticated();

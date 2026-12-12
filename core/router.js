@@ -6,6 +6,7 @@ import { renderEmployeesView } from "../features/employees/employees.js";
 import { renderServiceView } from "../features/service/service.js";
 import { renderPublicTrackingView } from "../features/tracking-public/tracking.js";
 import { renderEngineerDashboard } from "../features/engineer/engineer.js";
+import { renderInventoryView } from "../features/inventory/inventory.js";
 
 const routes = {
   "#/": "dashboard",
@@ -86,6 +87,10 @@ function renderRouteView(routeName, containerEl) {
   }
   if (routeName === "engineer") {
     renderEngineerDashboard(containerEl);
+    return;
+  }
+  if (routeName === "inventory") {
+    renderInventoryView(containerEl);
     return;
   }
   // Placeholder views for other modules until their phase

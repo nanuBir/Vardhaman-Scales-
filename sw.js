@@ -1,5 +1,5 @@
 // Service Worker for PWA offline shell caching
-const CACHE_NAME = "vardhaman-v5";
+const CACHE_NAME = "vardhaman-v6";
 const ASSETS = [
   "./",
   "./index.html",
@@ -9,6 +9,7 @@ const ASSETS = [
   "./styles/components.css",
   "./styles/glass.css",
   "./styles/print.css",
+  "./core/config.js",
   "./core/state.js",
   "./core/theme.js",
   "./core/router.js",

@@ -1,12 +1,13 @@
 // Tiny reactive state store
+import { defaultConfig } from "./config.js";
+
 export const store = {
   state: {
     user: null,
     role: "owner",
-    shopSettings: {
-      shopName: "Vardhaman Scales Repair & Retail",
-      phone: "+91 9876543210"
-    },
+    shopSettings: { ...defaultConfig },
+    online: navigator.onLine
+  },
     online: navigator.onLine
   },
   listeners: [],
