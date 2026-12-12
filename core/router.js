@@ -5,6 +5,7 @@ import { renderAuthView } from "../features/auth/auth.js";
 import { renderEmployeesView } from "../features/employees/employees.js";
 import { renderServiceView } from "../features/service/service.js";
 import { renderPublicTrackingView } from "../features/tracking-public/tracking.js";
+import { renderEngineerDashboard } from "../features/engineer/engineer.js";
 
 const routes = {
   "#/": "dashboard",
@@ -72,6 +73,10 @@ function renderRouteView(routeName, containerEl) {
   }
   if (routeName === "service") {
     renderServiceView(containerEl);
+    return;
+  }
+  if (routeName === "engineer") {
+    renderEngineerDashboard(containerEl);
     return;
   }
   // Placeholder views for other modules until their phase
