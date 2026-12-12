@@ -14,6 +14,7 @@ import { renderPaymentsView } from "../features/payments/payments.js";
 import { renderParcelsView } from "../features/parcels/parcels.js";
 import { renderReturnsView } from "../features/returns/returns.js";
 import { renderPendingOrdersView } from "../features/pending-orders/pending-orders.js";
+import { renderHistoryView } from "../features/history/history.js";
 
 const routes = {
   "#/": "dashboard",
@@ -129,6 +130,10 @@ function renderRouteView(routeName, containerEl) {
   }
   if (routeName === "pending-orders") {
     renderPendingOrdersView(containerEl);
+    return;
+  }
+  if (routeName === "history") {
+    renderHistoryView(containerEl);
     return;
   }
   // Placeholder views for other modules until their phase

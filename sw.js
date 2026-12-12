@@ -1,5 +1,5 @@
 // Service Worker for PWA offline shell caching
-const CACHE_NAME = "vardhaman-v8";
+const CACHE_NAME = "vardhaman-v9";
 const ASSETS = [
   "./",
   "./index.html",
@@ -14,7 +14,8 @@ const ASSETS = [
   "./core/theme.js",
   "./core/router.js",
   "./core/ui.js",
-  "./core/utils.js"
+  "./core/utils.js",
+  "./core/search.js"
 ];
 
 self.addEventListener("install", (event) => {
