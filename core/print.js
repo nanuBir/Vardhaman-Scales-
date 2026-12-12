@@ -5,7 +5,7 @@ export function printThermalLabel(data) {
     <html>
       <head>
         <title>Print Label</title>
-        <link rel="stylesheet" href="/styles/print.css">
+        <link rel="stylesheet" href="./styles/print.css">
       </head>
       <body>
         <div class="thermal-label">
