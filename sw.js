@@ -1,5 +1,5 @@
-// Service Worker for PWA offline shell caching
-const CACHE_NAME = "vardhaman-v11";
+// Service Worker for PWA with robust network-first strategy
+const CACHE_NAME = "vardhaman-v13";
 const ASSETS = [
   "./",
   "./index.html",
@@ -15,13 +15,15 @@ const ASSETS = [
   "./core/router.js",
   "./core/ui.js",
   "./core/utils.js",
-  "./core/search.js"
+  "./core/search.js",
+  "./core/error-overlay.js"
 ];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
   );
+  self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {
@@ -36,10 +38,18 @@ self.addEventListener("activate", (event) => {
       );
     })
   );
+  self.clients.claim();
 });
 
 self.addEventListener("fetch", (event) => {
+  if (event.request.method !== "GET") return;
   event.respondWith(
-    caches.match(event.request).then((cached) => cached || fetch(event.request))
+    fetch(event.request)
+      .then((response) => {
+        const clone = response.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+        return response;
+      })
+      .catch(() => caches.match(event.request).then(cached => cached || caches.match("./index.html")))
   );
 });
