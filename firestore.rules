@@ -47,31 +47,51 @@ service cloud.firestore {
       }
     }
 
-    // Products (engineers read-only, no deletes)
     match /products/{productId} {
       allow read: if isAuthenticated();
       allow create, update: if isAuthenticated() && !isEngineer();
       allow delete: if false;
     }
 
-    // Purchases
     match /purchases/{purchaseId} {
       allow read: if isAuthenticated();
       allow create, update: if isAuthenticated() && !isEngineer();
       allow delete: if false;
     }
 
-    // Stock Movements
     match /stockMovements/{movementId} {
       allow read: if isAuthenticated();
       allow create: if isAuthenticated();
       allow delete: if false;
     }
 
-    // Serials
     match /serials/{serialId} {
       allow read: if isAuthenticated();
       allow create, update: if isAuthenticated();
+      allow delete: if false;
+    }
+
+    match /sales/{saleId} {
+      allow read: if isAuthenticated();
+      allow create, update: if isAuthenticated() && !isEngineer();
+      allow delete: if false;
+    }
+
+    match /payments/{paymentId} {
+      allow read: if isAuthenticated();
+      allow create, update: if isAuthenticated() && !isEngineer();
+      allow delete: if false;
+    }
+
+    match /customers/{customerId} {
+      allow read: if isAuthenticated();
+      allow create, update: if isAuthenticated() && !isEngineer();
+      allow delete: if false;
+    }
+
+    match /suppliers/{supplierId} {
+      allow read: if isAuthenticated();
+      allow create, update: if isAuthenticated() && !isEngineer();
       allow delete: if false;
     }
 
