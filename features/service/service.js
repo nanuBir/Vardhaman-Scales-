@@ -5,7 +5,7 @@ import { formatCurrency, validateMobile, generateId } from "../../core/utils.js"
 import { printThermalLabel } from "../../core/print.js";
 
 // In-memory mock store for tickets until Firestore is fully wired
-let mockTickets = [
+export let mockTickets = [
   {
     id: "t1",
     serviceNo: "#0001",
@@ -21,6 +21,9 @@ let mockTickets = [
     priority: "Normal",
     engineer: "Lead Engineer",
     trackingToken: "tok_abc123xyz",
+    approvalRecorded: false,
+    parts: [],
+    photos: [],
     createdAt: new Date().toISOString(),
     timeline: [
       { status: "Received", note: "Ticket created", by: "Staff", at: new Date().toISOString() },
@@ -28,6 +31,19 @@ let mockTickets = [
     ]
   }
 ];
+
+export function getTickets() {
+  return mockTickets;
+}
+
+export function updateTicket(id, updates) {
+  const t = mockTickets.find(item => item.id === id);
+  if (t) {
+    Object.assign(t, updates, { updatedAt: new Date().toISOString() });
+    return t;
+  }
+  return null;
+}
 
 export function renderServiceView(containerEl) {
   containerEl.innerHTML = `

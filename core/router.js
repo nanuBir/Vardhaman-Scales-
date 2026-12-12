@@ -41,11 +41,20 @@ function handleRoute(containerEl) {
   // Auth check
   const state = store.getState();
   if (!state.user && hash !== "#/auth") {
+    sessionStorage.setItem("redirectAfterLogin", hash);
     window.location.hash = "#/auth";
     return;
   }
   if (state.user && hash === "#/auth") {
-    window.location.hash = "#/";
+    const redirect = sessionStorage.getItem("redirectAfterLogin") || (state.role === "engineer" ? "#/engineer" : "#/");
+    sessionStorage.removeItem("redirectAfterLogin");
+    window.location.hash = redirect;
+    return;
+  }
+
+  // Engineer default redirect
+  if (state.user && state.role === "engineer" && (hash === "#/" || hash === "")) {
+    window.location.hash = "#/engineer";
     return;
   }
 

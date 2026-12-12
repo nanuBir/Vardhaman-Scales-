@@ -20,6 +20,10 @@ service cloud.firestore {
       return role == 'owner' || role == 'manager';
     }
 
+    function isEngineer() {
+      return getUserRole() == 'engineer';
+    }
+
     // Users collection
     match /users/{userId} {
       allow read: if isAuthenticated();
@@ -32,10 +36,15 @@ service cloud.firestore {
       allow write: if isAuthenticated();
     }
 
-    // Service tickets (engineers can read/write, others based on role)
+    // Service tickets (engineers can read and update only allowed fields)
     match /serviceTickets/{ticketId} {
       allow read: if isAuthenticated();
-      allow write: if isAuthenticated();
+      allow create: if isAuthenticated() && !isEngineer();
+      allow update: if isAuthenticated() && (
+        isManagerOrOwner() || 
+        (isEngineer() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'notes', 'parts', 'photos', 'amount', 'updatedAt', 'latestNote']))
+      );
+      allow delete: if false;
       
       match /timeline/{timelineId} {
         allow read, write: if isAuthenticated();
@@ -46,7 +55,7 @@ service cloud.firestore {
     match /{document=**} {
       allow read: if isAuthenticated();
       allow write: if isAuthenticated();
-      allow delete: if isOwner(); // No hard delete of business data except owner
+      allow delete: if isOwner();
     }
   }
 }

@@ -33,12 +33,14 @@ export function renderAuthView(containerEl) {
   document.getElementById("login-form").onsubmit = (e) => {
     e.preventDefault();
     const email = document.getElementById("login-email").value;
-    // Mock login for seamless evaluation & offline usage
+    const role = email.includes("engineer") ? "engineer" : email.includes("staff") ? "staff" : "owner";
     store.setState({
       user: { email, uid: "owner_demo_id" },
-      role: email.includes("engineer") ? "engineer" : email.includes("staff") ? "staff" : "owner"
+      role
     });
     showToast("Signed in successfully!");
-    window.location.hash = "#/";
+    const redirect = sessionStorage.getItem("redirectAfterLogin") || (role === "engineer" ? "#/engineer" : "#/");
+    sessionStorage.removeItem("redirectAfterLogin");
+    window.location.hash = redirect;
   };
 }

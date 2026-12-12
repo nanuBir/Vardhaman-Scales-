@@ -28,7 +28,7 @@
    - `productId`, `type` (`purchase|sale|service_use|adjustment`), `qty`, `ref`, `by`, `createdAt`
 
 8. `serviceTickets/{id}`
-   - `serviceNo`, `cycle`, `trackingToken`, `customerName`, `mobile`, `model`, `brand`, `serial`, `problem`, `accessories`, `estimateAmount`, `advancePaid`, `status`, `engineerId`, `createdAt`, `updatedAt`
+   - `serviceNo`, `cycle`, `trackingToken`, `customerName`, `mobile`, `model`, `brand`, `serial`, `problem`, `accessories`, `estimateAmount`, `advancePaid`, `status`, `engineerId`, `parts`, `photos`, `approvalRecorded`, `createdAt`, `updatedAt`
    - Subcollection `timeline/{id}`: `status`, `note`, `amount`, `by`, `createdAt`
 
 9. `publicTracking/{token}`
