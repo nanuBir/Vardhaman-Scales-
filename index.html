@@ -88,10 +88,12 @@
   </div>
 
   <script type="module">
+    import { initErrorOverlay } from "./core/error-overlay.js";
     import { initTheme, toggleTheme } from "./core/theme.js";
     import { initRouter } from "./core/router.js";
     import { store } from "./core/state.js";
 
+    initErrorOverlay();
     initTheme();
     lucide.createIcons();
     initRouter(document.getElementById("app-view"));

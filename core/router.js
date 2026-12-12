@@ -91,11 +91,75 @@ function handleRoute(containerEl) {
     return;
   }
   
-  renderRouteView(routeName, containerEl);
+  try {
+    renderRouteView(routeName, containerEl);
+  } catch (err) {
+    console.error(`Render error in route [${routeName}]:`, err);
+    containerEl.innerHTML = `
+      <div class="card" style="margin: 40px; padding: 24px; text-align: center; border: 1px solid var(--danger);">
+        <h3 style="color: var(--danger); margin-bottom: 8px;">Failed to load module: ${routeName}</h3>
+        <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 16px;">${err.message}</p>
+        <button class="btn btn-primary" onclick="window.location.hash='#/'">Return to Dashboard</button>
+      </div>
+    `;
+  }
   setActiveNav(hash);
 }
 
 function renderRouteView(routeName, containerEl) {
+  if (routeName === "dashboard") {
+    containerEl.innerHTML = `
+      <div style="margin-bottom: 24px;">
+        <h2 style="font-size: 22px; font-weight: 600;">Shop Dashboard</h2>
+        <p style="color: var(--text-muted); font-size: 13px;">Welcome back! Here is today's overview and quick actions.</p>
+      </div>
+      
+      <!-- Stats Row -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin-bottom: 24px;">
+        <div class="card" style="padding: 16px; text-align: center;">
+          <div style="font-size: 24px; font-weight: 700; color: var(--accent);">₹3,800</div>
+          <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">Today's Sales</div>
+        </div>
+        <div class="card" style="padding: 16px; text-align: center;">
+          <div style="font-size: 24px; font-weight: 700; color: var(--warning);">2</div>
+          <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">Open Services</div>
+        </div>
+        <div class="card" style="padding: 16px; text-align: center;">
+          <div style="font-size: 24px; font-weight: 700; color: var(--success);">1</div>
+          <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">Ready for Pickup</div>
+        </div>
+        <div class="card" style="padding: 16px; text-align: center;">
+          <div style="font-size: 24px; font-weight: 700; color: var(--danger);">₹500</div>
+          <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">Total Dues</div>
+        </div>
+      </div>
+
+      <!-- Quick Action Tiles (Swipe-style) -->
+      <div class="card" style="padding: 20px;">
+        <h3 style="font-size: 16px; margin-bottom: 16px;">Quick Actions</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 12px;">
+          <a href="#/service" class="btn" style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px; text-decoration: none; color: var(--text);">
+            <i data-lucide="wrench" size="24" style="color: var(--accent);"></i>
+            <span style="font-size: 12px; font-weight: 500;">New Service</span>
+          </a>
+          <a href="#/sales" class="btn" style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px; text-decoration: none; color: var(--text);">
+            <i data-lucide="shopping-cart" size="24" style="color: var(--success);"></i>
+            <span style="font-size: 12px; font-weight: 500;">New Sale</span>
+          </a>
+          <a href="#/inventory" class="btn" style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px; text-decoration: none; color: var(--text);">
+            <i data-lucide="package" size="24" style="color: var(--warning);"></i>
+            <span style="font-size: 12px; font-weight: 500;">Stock Add</span>
+          </a>
+          <a href="#/parcels" class="btn" style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px; text-decoration: none; color: var(--text);">
+            <i data-lucide="truck" size="24" style="color: var(--info);"></i>
+            <span style="font-size: 12px; font-weight: 500;">Parcels</span>
+          </a>
+        </div>
+      </div>
+    `;
+    if (window.lucide) lucide.createIcons();
+    return;
+  }
   if (routeName === "employees") {
     renderEmployeesView(containerEl);
     return;

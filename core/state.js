@@ -8,8 +8,6 @@ export const store = {
     shopSettings: { ...defaultConfig },
     online: navigator.onLine
   },
-    online: navigator.onLine
-  },
   listeners: [],
   
   getState() {
