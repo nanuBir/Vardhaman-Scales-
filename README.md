@@ -1,15 +1,22 @@
 # Vardhaman Scales — Offline Shop Management App
 
-Service Center + Inventory + Sales + Parcels management system designed for small shops in India. Built with modular vanilla JavaScript (ES modules), CSS tokens with Claude AI warm minimal aesthetic and liquid glass effects, and Firebase backend.
+Service Center + Inventory + Sales + Parcels management system designed for small retail and repair shops in India. Built with modular vanilla JavaScript (ES modules), CSS tokens with Claude AI warm minimal aesthetic and liquid glass effects, and Firebase backend.
 
-## Architecture & Features
-- **Frontend**: Pure HTML, CSS, vanilla JS ES modules, hash-based routing.
-- **Backend**: Firebase Firestore & Auth.
-- **Design System**: Claude AI warm palette (`#FAF9F5` light, `#1F1E1D` dark), liquid glass (`backdrop-filter`), swipe-style mobile navigation and Claude-style desktop side panel.
-- **PWA**: Installable, offline shell caching via service worker.
+## 1. Setup & Deployment (GitHub Pages)
+1. **GitHub Repository**: Push this repository to GitHub under your repository (e.g. `Vardhaman-Scales-`).
+2. **GitHub Pages**: Go to repository Settings -> Pages -> set source branch to `main` and root `/`. Your live URL will be `https://<username>.github.io/<repo-name>/`.
 
-## Phase 1 Completed
-- Repository structure & core decisions documentation (`docs/DECISIONS.md`, `docs/FIRESTORE_SCHEMA.md`).
-- CSS design system tokens (`tokens.css`, `base.css`, `layout.css`, `components.css`, `glass.css`, `print.css`).
-- Core modules (`firebase.js`, `state.js`, `theme.js`, `router.js`, `ui.js`, `utils.js`, `print.js`, `scanner.js`, `permissions.js`).
-- PWA shell (`manifest.json`, `sw.js`, `index.html`).
+## 2. Firebase Configuration
+1. Create a project at [Firebase Console](https://console.firebase.google.com/).
+2. Enable **Authentication** (Email/Password provider).
+3. Enable **Cloud Firestore**.
+4. Deploy the provided `firestore.rules` and `firestore.indexes.json` in your Firebase console.
+
+## 3. Scheduled Firestore Backups in Google Cloud
+To enable automated daily backups of your Firestore database:
+1. Open Google Cloud Console linked to your Firebase project.
+2. Go to **Firestore** -> **Import/Export**.
+3. Set up a Cloud Scheduler job to run `gcloud firestore export gs://<your-backup-bucket-name>`.
+
+## 4. Configuration & Shop Phone
+- Go to **Settings** in the app (Owner only) to update shop name, phone number, address, GSTIN, and UPI ID. These update automatically across all thermal labels, invoices, customer slips, and WhatsApp templates.

@@ -125,6 +125,23 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    match /settings/{docId} {
+      allow read: if isAuthenticated();
+      allow write: if isOwner();
+    }
+
+    match /auditLogs/{logId} {
+      allow read: if isOwner();
+      allow create: if isAuthenticated();
+      allow delete: if false;
+    }
+
+    match /notifications/{notifId} {
+      allow read: if isAuthenticated();
+      allow create, update: if isAuthenticated();
+      allow delete: if false;
+    }
+
     match /{document=**} {
       allow read: if isAuthenticated();
       allow write: if isAuthenticated();

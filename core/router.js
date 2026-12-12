@@ -16,6 +16,10 @@ import { renderReturnsView } from "../features/returns/returns.js";
 import { renderPendingOrdersView } from "../features/pending-orders/pending-orders.js";
 import { renderHistoryView } from "../features/history/history.js";
 import { renderReportsView } from "../features/reports/reports.js";
+import { renderSettingsView } from "../features/settings/settings.js";
+import { renderAuditView } from "../features/audit/audit.js";
+import { renderNotificationsView } from "../features/notifications/notifications.js";
+import { renderTrashView } from "../features/trash/trash.js";
 
 const routes = {
   "#/": "dashboard",
@@ -32,6 +36,9 @@ const routes = {
   "#/reports": "reports",
   "#/employees": "employees",
   "#/settings": "settings",
+  "#/audit": "audit",
+  "#/notifications": "notifications",
+  "#/trash": "trash",
   "#/engineer": "engineer",
   "#/auth": "auth"
 };
@@ -139,6 +146,22 @@ function renderRouteView(routeName, containerEl) {
   }
   if (routeName === "reports") {
     renderReportsView(containerEl);
+    return;
+  }
+  if (routeName === "settings") {
+    renderSettingsView(containerEl);
+    return;
+  }
+  if (routeName === "audit") {
+    renderAuditView(containerEl);
+    return;
+  }
+  if (routeName === "notifications") {
+    renderNotificationsView(containerEl);
+    return;
+  }
+  if (routeName === "trash") {
+    renderTrashView(containerEl);
     return;
   }
   // Placeholder views for other modules until their phase
