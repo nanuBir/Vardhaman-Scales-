@@ -28,13 +28,13 @@ export function renderEmployeesView(containerEl) {
         <tbody id="employees-tbody">
           <tr>
             <td style="padding: 12px;">Shop Owner</td>
-            <td style="padding: 12px;">owner@shopdesk.local</td>
+            <td style="padding: 12px;">owner@vardhaman.local</td>
             <td style="padding: 12px;"><span class="badge badge-success">owner</span></td>
             <td style="padding: 12px;"><button class="btn" style="padding: 4px 8px; font-size: 12px;">Edit</button></td>
           </tr>
           <tr>
             <td style="padding: 12px;">Lead Engineer</td>
-            <td style="padding: 12px;">engineer@shopdesk.local</td>
+            <td style="padding: 12px;">engineer@vardhaman.local</td>
             <td style="padding: 12px;"><span class="badge badge-warning">engineer</span></td>
             <td style="padding: 12px;"><button class="btn" style="padding: 4px 8px; font-size: 12px;">Edit</button></td>
           </tr>

@@ -1,4 +1,4 @@
-# ShopDesk — Offline Shop Management App
+# Vardhaman Scales — Offline Shop Management App
 
 Service Center + Inventory + Sales + Parcels management system designed for small shops in India. Built with modular vanilla JavaScript (ES modules), CSS tokens with Claude AI warm minimal aesthetic and liquid glass effects, and Firebase backend.
 

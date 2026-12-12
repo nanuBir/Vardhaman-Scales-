@@ -1,5 +1,5 @@
 // Service Worker for PWA offline shell caching
-const CACHE_NAME = "shopdesk-v2";
+const CACHE_NAME = "vardhaman-v4";
 const ASSETS = [
   "./",
   "./index.html",

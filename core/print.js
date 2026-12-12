@@ -1,5 +1,9 @@
 // Label & Invoice Printing Engine
+import { store } from "./state.js";
+
 export function printThermalLabel(data) {
+  const state = store.getState();
+  const shopName = state.shopSettings?.shopName || "Vardhaman Scales";
   const printWindow = window.open("", "_blank");
   printWindow.document.write(`
     <html>
@@ -12,7 +16,8 @@ export function printThermalLabel(data) {
           <div>
             <strong>${data.serviceNo || "#0001"}</strong><br>
             ${data.model || "Device"}<br>
-            ${data.customerName || "Customer"}
+            ${data.customerName || "Customer"}<br>
+            <span style="font-size:7px; color:#333;">${shopName}</span>
           </div>
           <div>
             <!-- QR Placeholder -->

@@ -1,4 +1,4 @@
-# Architectural & Product Decisions (ShopDesk)
+# Architectural & Product Decisions (Vardhaman Scales)
 
 ## Phase 1 Decisions
 1. **Vanilla ES Modules & CDN Integration**: To support deployment on GitHub Pages without heavy Node build steps (suitable for editing/running via Termux or web), all modules are pure ES modules loaded via CDN (Firebase v10, Tailwind/Lucide icons, Chart.js, etc.).

@@ -1,4 +1,4 @@
-# Firestore Schema & Data Model (ShopDesk)
+# Firestore Schema & Data Model (Vardhaman Scales)
 
 ## Collections
 

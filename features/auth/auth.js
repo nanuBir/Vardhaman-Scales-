@@ -7,14 +7,14 @@ export function renderAuthView(containerEl) {
     <div style="max-width: 420px; margin: 60px auto;">
       <div class="card glass" style="padding: 32px;">
         <div style="text-align: center; margin-bottom: 24px;">
-          <h2 style="color: var(--accent); font-size: 24px; font-weight: 600;">ShopDesk</h2>
+          <h2 style="color: var(--accent); font-size: 24px; font-weight: 600;">Vardhaman Scales</h2>
           <p style="color: var(--text-muted); font-size: 14px; margin-top: 6px;">Sign in to your shop workspace</p>
         </div>
         
         <form id="login-form" style="display: flex; flex-direction: column; gap: 16px;">
           <div>
             <label style="display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px;">Email Address</label>
-            <input type="email" id="login-email" required placeholder="owner@shopdesk.local" value="owner@shopdesk.local">
+            <input type="email" id="login-email" required placeholder="owner@vardhaman.local" value="owner@vardhaman.local">
           </div>
           <div>
             <label style="display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px;">Password</label>

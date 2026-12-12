@@ -4,7 +4,7 @@ export const store = {
     user: null,
     role: "owner",
     shopSettings: {
-      shopName: "ShopDesk Repair & Retail",
+      shopName: "Vardhaman Scales Repair & Retail",
       phone: "+91 9876543210"
     },
     online: navigator.onLine

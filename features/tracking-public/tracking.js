@@ -3,7 +3,7 @@ export function renderPublicTrackingView(containerEl, token) {
   containerEl.innerHTML = `
     <div style="max-width: 480px; margin: 40px auto;">
       <div class="card glass" style="padding: 28px; text-align: center;">
-        <h2 style="color: var(--accent); margin-bottom: 6px;">ShopDesk Repair Status</h2>
+        <h2 style="color: var(--accent); margin-bottom: 6px;">Vardhaman Scales Repair Status</h2>
         <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 24px;">Secure Live Tracking</p>
         
         <div style="background: var(--surface-2); padding: 16px; border-radius: var(--radius-sm); text-align: left; margin-bottom: 20px; display: flex; flex-direction: column; gap: 8px;">
