@@ -3,7 +3,7 @@
 ## Collections
 
 1. `users/{uid}`
-   - `uid`, `email`, `name`, `role` (`owner` | `manager` | `staff` | `engineer`), `createdAt`
+   - `uid`, `email`, `name`, `role`, `createdAt`
 
 2. `settings/shop`
    - `shopName`, `gstin`, `phone`, `address`, `upiId`, `serviceNoStart`, `serviceNoLimit`
@@ -35,9 +35,18 @@
 11. `payments/{id}`
     - `type`, `party`, `amount`, `mode`, `notes`, `at`
 
-12. `serviceTickets/{id}`
+12. `parcels/{id}`
+    - `lrNo`, `partner`, `customerName`, `mobile`, `address`, `city`, `pincode`, `status`, `freight`, `codAmount`, `createdAt`, `timeline`
+
+13. `saleReturns/{id}` & `purchaseReturns/{id}` & `parcelReturns/{id}`
+    - Return records, reasons, condition, ref, `at`
+
+14. `pendingOrders/{id}`
+    - `customerName`, `mobile`, `items`, `qty`, `advancePaid`, `expectedDate`, `priority`, `status`, `createdAt`
+
+15. `serviceTickets/{id}`
     - `serviceNo`, `cycle`, `trackingToken`, `customerName`, `mobile`, `model`, `brand`, `serial`, `problem`, `accessories`, `estimateAmount`, `advancePaid`, `status`, `engineerId`, `parts`, `photos`, `approvalRecorded`, `createdAt`, `updatedAt`
     - Subcollection `timeline/{id}`: `status`, `note`, `amount`, `by`, `createdAt`
 
-13. `publicTracking/{token}`
+16. `publicTracking/{token}`
     - Sanitized copy of ticket.

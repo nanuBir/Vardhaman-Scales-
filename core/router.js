@@ -11,6 +11,9 @@ import { renderSalesView } from "../features/sales/sales.js";
 import { renderCustomersView } from "../features/customers/customers.js";
 import { renderSuppliersView } from "../features/suppliers/suppliers.js";
 import { renderPaymentsView } from "../features/payments/payments.js";
+import { renderParcelsView } from "../features/parcels/parcels.js";
+import { renderReturnsView } from "../features/returns/returns.js";
+import { renderPendingOrdersView } from "../features/pending-orders/pending-orders.js";
 
 const routes = {
   "#/": "dashboard",
@@ -18,6 +21,8 @@ const routes = {
   "#/inventory": "inventory",
   "#/sales": "sales",
   "#/parcels": "parcels",
+  "#/returns": "returns",
+  "#/pending-orders": "pending-orders",
   "#/customers": "customers",
   "#/suppliers": "suppliers",
   "#/payments": "payments",
@@ -112,6 +117,18 @@ function renderRouteView(routeName, containerEl) {
   }
   if (routeName === "payments") {
     renderPaymentsView(containerEl);
+    return;
+  }
+  if (routeName === "parcels") {
+    renderParcelsView(containerEl);
+    return;
+  }
+  if (routeName === "returns") {
+    renderReturnsView(containerEl);
+    return;
+  }
+  if (routeName === "pending-orders") {
+    renderPendingOrdersView(containerEl);
     return;
   }
   // Placeholder views for other modules until their phase

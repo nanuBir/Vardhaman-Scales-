@@ -95,6 +95,36 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    match /parcels/{parcelId} {
+      allow read: if isAuthenticated();
+      allow create, update: if isAuthenticated() && !isEngineer();
+      allow delete: if false;
+    }
+
+    match /parcelReturns/{returnId} {
+      allow read: if isAuthenticated();
+      allow create, update: if isAuthenticated() && !isEngineer();
+      allow delete: if false;
+    }
+
+    match /saleReturns/{returnId} {
+      allow read: if isAuthenticated();
+      allow create, update: if isAuthenticated() && !isEngineer();
+      allow delete: if false;
+    }
+
+    match /purchaseReturns/{returnId} {
+      allow read: if isAuthenticated();
+      allow create, update: if isAuthenticated() && !isEngineer();
+      allow delete: if false;
+    }
+
+    match /pendingOrders/{orderId} {
+      allow read: if isAuthenticated();
+      allow create, update: if isAuthenticated() && !isEngineer();
+      allow delete: if false;
+    }
+
     match /{document=**} {
       allow read: if isAuthenticated();
       allow write: if isAuthenticated();
