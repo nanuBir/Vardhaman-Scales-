@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vardhaman Scales — Debug Diagnostics</title>
+  <style>
+    body { font-family: monospace; background: #fff; color: #000; padding: 20px; margin: 0; line-height: 1.5; }
+    h1 { font-size: 20px; border-bottom: 2px solid #000; padding-bottom: 8px; }
+    .ok { color: #059669; font-weight: bold; }
+    .failed { color: #dc2626; font-weight: bold; }
+    .box { border: 1px solid #000; padding: 12px; margin-bottom: 12px; border-radius: 4px; }
+    pre { background: #f3f4f6; padding: 8px; overflow-x: auto; font-size: 11px; }
+  </style>
+  <!-- Load CDN libraries -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/11.5.0/JsBarcode.all.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <h1>Vardhaman Scales — Debug Diagnostics Dashboard</h1>
+  
+  <div class="box">
+    <h3>External CDN Status</h3>
+    <div>Lucide Loaded: <span id="chk-lucide" class="failed">FALSE</span></div>
+    <div>Chart.js Loaded: <span id="chk-chart" class="failed">FALSE</span></div>
+    <div>Html5Qrcode Loaded: <span id="chk-scanner" class="failed">FALSE</span></div>
+    <div>SheetJS Loaded: <span id="chk-xlsx" class="failed">FALSE</span></div>
+  </div>
+
+  <div class="box">
+    <h3>Global Errors / Rejections</h3>
+    <pre id="global-errors">None recorded yet.</pre>
+  </div>
+
+  <div class="box">
+    <h3>Module Dynamic Import Tests</h3>
+    <div id="module-results">Running tests...</div>
+  </div>
+
+  <script>
+    const errorsLog = [];
+    window.onerror = function(msg, url, line, col, error) {
+      errorsLog.push(`ERROR: ${msg} at ${url}:${line}:${col}\nStack: ${error?.stack || 'N/A'}`);
+      document.getElementById("global-errors").textContent = errorsLog.join("\n\n");
+    };
+    window.addEventListener("unhandledrejection", function(event) {
+      errorsLog.push(`UNHANDLED REJECTION: ${event.reason?.message || event.reason}`);
+      document.getElementById("global-errors").textContent = errorsLog.join("\n\n");
+    });
+
+    if (typeof lucide !== 'undefined') { document.getElementById("chk-lucide").textContent = "TRUE"; document.getElementById("chk-lucide").className = "ok"; }
+    if (typeof Chart !== 'undefined') { document.getElementById("chk-chart").textContent = "TRUE"; document.getElementById("chk-chart").className = "ok"; }
+    if (typeof Html5Qrcode !== 'undefined') { document.getElementById("chk-scanner").textContent = "TRUE"; document.getElementById("chk-scanner").className = "ok"; }
+    if (typeof XLSX !== 'undefined') { document.getElementById("chk-xlsx").textContent = "TRUE"; document.getElementById("chk-xlsx").className = "ok"; }
+
+    const modulesToTest = [
+      "./core/config.js",
+      "./core/state.js",
+      "./core/theme.js",
+      "./core/utils.js",
+      "./core/ui.js",
+      "./core/print.js",
+      "./core/scanner.js",
+      "./core/permissions.js",
+      "./core/search.js",
+      "./core/error-overlay.js",
+      "./core/router.js",
+      "./features/auth/auth.js",
+      "./features/employees/employees.js",
+      "./features/service/service.js",
+      "./features/tracking-public/tracking.js",
+      "./features/engineer/engineer.js",
+      "./features/inventory/inventory.js",
+      "./features/inventory/products.js",
+      "./features/inventory/stock-add.js",
+      "./features/inventory/labels.js",
+      "./features/inventory/ledger.js",
+      "./features/inventory/import-export.js",
+      "./features/sales/sales.js",
+      "./features/customers/customers.js",
+      "./features/suppliers/suppliers.js",
+      "./features/payments/payments.js",
+      "./features/parcels/parcels.js",
+      "./features/returns/returns.js",
+      "./features/pending-orders/pending-orders.js",
+      "./features/history/history.js",
+      "./features/reports/reports-core.js",
+      "./features/reports/sales.js",
+      "./features/reports/service.js",
+      "./features/reports/inventory.js",
+      "./features/reports/parcels.js",
+      "./features/reports/money.js",
+      "./features/reports/employees.js",
+      "./features/reports/reports.js",
+      "./features/settings/settings.js",
+      "./features/audit/audit.js",
+      "./features/notifications/notifications.js",
+      "./features/trash/trash.js"
+    ];
+
+    async function runTests() {
+      const resultsEl = document.getElementById("module-results");
+      resultsEl.innerHTML = "";
+      for (const mod of modulesToTest) {
+        const item = document.createElement("div");
+        item.style.marginBottom = "8px";
+        try {
+          await import(mod);
+          item.innerHTML = `<strong>${mod}</strong>: <span class="ok">OK</span>`;
+        } catch (err) {
+          item.innerHTML = `<strong>${mod}</strong>: <span class="failed">FAILED</span><pre>${err.message}\n${err.stack}</pre>`;
+        }
+        resultsEl.appendChild(item);
+      }
+    }
+
+    runTests();
+  </script>
+</body>
+</html>

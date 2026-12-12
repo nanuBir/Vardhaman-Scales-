@@ -1,5 +1,5 @@
 // Pending Orders Module
-import { store } from "../../core/config.js";
+import { store } from "../../core/state.js";
 import { showToast } from "../../core/ui.js";
 import { formatCurrency, generateId } from "../../core/utils.js";
 import { getCustomers } from "../customers/customers.js";

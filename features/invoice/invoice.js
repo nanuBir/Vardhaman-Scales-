@@ -1,5 +1,5 @@
 // Invoice & Receipt Printing Module
-import { store } from "../../core/config.js";
+import { store } from "../../core/state.js";
 import { formatCurrency } from "../../core/utils.js";
 
 export function openInvoicePrintModal(sale) {
