@@ -117,7 +117,7 @@ function renderRouteView(routeName, containerEl) {
       <!-- Stats Row -->
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin-bottom: 24px;">
         <div class="card" style="padding: 16px; text-align: center;">
-          <div style="font-size: 24px; font-weight: 700; color: var(--accent);">₹3,800</div>
+          <div style="font-size: 24px; font-weight: 700; color: var(--accent-ink);">₹3,800</div>
           <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">Today's Sales</div>
         </div>
         <div class="card" style="padding: 16px; text-align: center;">
@@ -139,7 +139,7 @@ function renderRouteView(routeName, containerEl) {
         <h3 style="font-size: 16px; margin-bottom: 16px;">Quick Actions</h3>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 12px;">
           <a href="#/service" class="btn" style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px; text-decoration: none; color: var(--text);">
-            <i data-lucide="wrench" size="24" style="color: var(--accent);"></i>
+            <i data-lucide="wrench" size="24" style="color: var(--accent-ink);"></i>
             <span style="font-size: 12px; font-weight: 500;">New Service</span>
           </a>
           <a href="#/sales" class="btn" style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px; text-decoration: none; color: var(--text);">

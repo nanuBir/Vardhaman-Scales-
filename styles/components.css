@@ -1,57 +1,125 @@
+/* ============================================================
+   Components — buttons, cards, tiles, badges, forms,
+   chips, progress bars and switches.
+   All colors come from styles/tokens.css.
+   ============================================================ */
+
+/* ---------------- Buttons ---------------- */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
+  min-height: 44px;                     /* accessible touch target */
   padding: 10px 18px;
   border-radius: var(--radius-sm);
   font-weight: 500;
-  transition: all 0.2s;
+  transition: transform var(--transition), box-shadow var(--transition),
+              background-color var(--transition), border-color var(--transition),
+              color var(--transition), filter var(--transition);
   background-color: var(--surface-2);
   color: var(--text);
+  border: 1px solid var(--border);
 }
 
 .btn:hover {
-  opacity: 0.9;
   transform: translateY(-1px);
+  border-color: var(--border-strong);
 }
 
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  filter: none;
+}
+
+/* Primary: burgundy gradient + accent glow. Hover brightens & lifts. */
 .btn-primary {
-  background-color: var(--accent);
-  color: #fff;
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-color);
+  border: none;
+  box-shadow: var(--btn-primary-shadow);
 }
 
 .btn-primary:hover {
-  background-color: var(--accent-hover);
+  filter: brightness(var(--btn-hover-brightness));
+  box-shadow: var(--btn-primary-shadow-hover);
 }
 
+.btn-primary:active {
+  transform: scale(0.97);
+  filter: brightness(0.98);
+}
+
+/* Destructive: outlined so it can never be mistaken for primary. */
+.btn-danger {
+  background: transparent;
+  border: 1px solid var(--danger);
+  color: var(--danger-ink);
+}
+
+.btn-danger:hover {
+  background: var(--danger-soft);
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px var(--danger-ring);
+}
+
+.btn-danger:active {
+  transform: scale(0.97);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-muted);
+}
+
+.btn-ghost:hover {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+/* ---------------- Surfaces ---------------- */
 .card {
   background-color: var(--surface);
-  border: 1px solid var(--border);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(12px) saturate(140%);
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius);
   padding: 20px;
-  box-shadow: var(--shadow);
+  box-shadow: var(--glass-rim), var(--glass-glow);
 }
 
 .section-card {
   background-color: var(--surface);
-  border: 1px solid var(--border);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius);
   padding: 16px;
   margin-bottom: 16px;
+  box-shadow: var(--glass-rim), var(--glass-glow);
 }
 
+/* ---------------- Icon tile ---------------- */
 .icon-box {
   width: 40px;
   height: 40px;
   border-radius: var(--radius-sm);
-  background-color: var(--surface-2);
+  background-color: var(--accent-soft);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: inset 0 1px 0 var(--accent-rim);
 }
 
+/* ---------------- Badges ---------------- */
 .badge {
   display: inline-flex;
   align-items: center;
@@ -59,23 +127,132 @@
   border-radius: 20px;
   font-size: 12px;
   font-weight: 500;
+  line-height: 1.4;
 }
 
-.badge-success { background: rgba(59, 122, 87, 0.15); color: var(--success); }
-.badge-warning { background: rgba(217, 130, 43, 0.15); color: var(--warning); }
-.badge-danger { background: rgba(197, 48, 48, 0.15); color: var(--danger); }
+.badge-accent  { background: var(--accent-soft);  color: var(--accent-ink); }
+.badge-success { background: var(--success-soft); color: var(--success-ink); }
+.badge-warning { background: var(--warning-soft); color: var(--warning-ink); }
+.badge-danger  { background: var(--danger-soft);  color: var(--danger-ink); }
+.badge-info    { background: var(--info-soft);    color: var(--info-ink); }
 
+/* ---------------- Forms ---------------- */
 input, select, textarea {
   width: 100%;
+  min-height: 44px;
   padding: 10px 14px;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
-  background-color: var(--bg);
+  border: 1px solid var(--glass-border);
+  background-color: var(--surface);
   color: var(--text);
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color var(--transition), box-shadow var(--transition),
+              background-color var(--transition);
+}
+
+input::placeholder, textarea::placeholder {
+  color: var(--text-muted);
+  opacity: 0.85;
 }
 
 input:focus, select:focus, textarea:focus {
   border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+/* ---------------- Chips / filter pills ---------------- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition),
+              border-color var(--transition);
+}
+
+.chip:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.chip.active,
+.chip[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent-glow);
+  color: var(--accent-ink);
+}
+
+/* ---------------- Progress bar ---------------- */
+.progress {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  overflow: hidden;
+}
+
+.progress > span,
+.progress > .progress-bar {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent-soft), var(--accent));
+  box-shadow: 0 0 10px var(--accent-glow);
+  transition: width var(--transition);
+}
+
+/* ---------------- Switch (toggle) ---------------- */
+.switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 46px;
+  height: 26px;
+  flex: 0 0 auto;
+  border-radius: 999px;
+  background: var(--switch-off);
+  border: 1px solid var(--glass-border);
+  transition: background-color var(--transition), box-shadow var(--transition);
+  cursor: pointer;
+}
+
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--switch-knob);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: transform var(--transition);
+}
+
+.switch input {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+
+.switch:has(input:checked),
+.switch[aria-checked="true"] {
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent-glow);
+}
+
+.switch:has(input:checked)::after,
+.switch[aria-checked="true"]::after {
+  transform: translateX(20px);
 }

@@ -73,7 +73,7 @@ export function renderStockAddView(containerEl) {
 
         <div style="display: flex; justify-content: flex-end; align-items: center; gap: 24px; margin-top: 8px;">
           <div style="font-size: 16px;">
-            <strong>Total Amount: </strong><span id="purchase-grand-total" style="color: var(--accent); font-weight: 700;">₹0</span>
+            <strong>Total Amount: </strong><span id="purchase-grand-total" style="color: var(--accent-ink); font-weight: 700;">₹0</span>
           </div>
           <button type="submit" class="btn btn-primary" style="padding: 10px 24px;">Save Purchase & Update Stock</button>
         </div>

@@ -178,7 +178,7 @@ function openCustomerProfileModal(c) {
   modal.innerHTML = `
     <div class="card glass" style="max-width: 550px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 24px;">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
-        <h3 style="color: var(--accent);">${c.name}</h3>
+        <h3 style="color: var(--accent-ink);">${c.name}</h3>
         <span class="badge badge-success">Active Customer</span>
       </div>
       <div style="font-size: 14px; display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; background: var(--surface-2); padding: 14px; border-radius: var(--radius-sm);">

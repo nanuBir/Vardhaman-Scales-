@@ -6,8 +6,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Vardhaman Scales — Shop & Service Management</title>
   <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#8E2F3F">
   <link rel="stylesheet" href="./styles/tokens.css">
   <link rel="stylesheet" href="./styles/base.css">
+  <link rel="stylesheet" href="./styles/background.css">
   <link rel="stylesheet" href="./styles/layout.css">
   <link rel="stylesheet" href="./styles/components.css">
   <link rel="stylesheet" href="./styles/glass.css">
@@ -19,11 +21,14 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 </head>
 <body>
+  <!-- Decorative burgundy aura behind the liquid glass -->
+  <div class="bg-aura" aria-hidden="true"><span></span><span></span><span></span></div>
+
   <div class="app-container">
     <!-- Desktop Sidebar -->
     <aside class="sidebar glass" id="sidebar">
       <div class="sidebar-header">
-        <h2 style="font-size: 18px; font-weight: 600; color: var(--accent);">Vardhaman Scales</h2>
+        <h2 style="font-size: 18px; font-weight: 600; color: var(--accent-ink);">Vardhaman Scales</h2>
         <button id="sidebar-close" class="btn mobile-only" title="Close Drawer">✕</button>
       </div>
       <nav class="sidebar-nav">
@@ -57,7 +62,7 @@
       <!-- Mobile Top Header -->
       <header class="mobile-header glass">
         <button id="hamburger-btn" class="btn" style="padding: 4px;"><i data-lucide="menu"></i></button>
-        <h1 style="font-size: 16px; font-weight: 600; color: var(--accent);">Vardhaman Scales</h1>
+        <h1 style="font-size: 16px; font-weight: 600; color: var(--accent-ink);">Vardhaman Scales</h1>
         <button id="mobile-theme-toggle" class="btn" style="padding: 4px;"><i data-lucide="sun"></i></button>
       </header>
 

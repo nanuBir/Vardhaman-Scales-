@@ -1,0 +1,74 @@
+/* ============================================================
+   Ambient background — blurred burgundy "aura" blobs
+   Deep wine (#4A1520) -> burgundy (#8E2F3F) drifting slowly
+   behind the liquid-glass surfaces. Purely decorative.
+   ============================================================ */
+
+.bg-aura {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bg-aura span {
+  position: absolute;
+  display: block;
+  width: 62vmax;
+  height: 62vmax;
+  border-radius: 50%;
+  filter: blur(var(--blob-blur));
+  will-change: transform;
+}
+
+.bg-aura span:nth-child(1) {
+  top: -26vmax;
+  left: -18vmax;
+  background: radial-gradient(circle at 50% 50%, var(--blob-1), transparent 68%);
+  animation: aura-drift-a 28s ease-in-out infinite alternate;
+}
+
+.bg-aura span:nth-child(2) {
+  bottom: -30vmax;
+  right: -20vmax;
+  background: radial-gradient(circle at 50% 50%, var(--blob-2), transparent 70%);
+  animation: aura-drift-b 34s ease-in-out infinite alternate;
+}
+
+.bg-aura span:nth-child(3) {
+  top: 22vh;
+  right: 8vw;
+  width: 44vmax;
+  height: 44vmax;
+  background: radial-gradient(circle at 50% 50%, var(--blob-3), transparent 66%);
+  animation: aura-drift-c 24s ease-in-out infinite alternate;
+}
+
+/* App content always paints above the aura. */
+.app-container {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes aura-drift-a {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(6vmax, 5vmax, 0) scale(1.12); }
+}
+
+@keyframes aura-drift-b {
+  from { transform: translate3d(0, 0, 0) scale(1.05); }
+  to   { transform: translate3d(-7vmax, -4vmax, 0) scale(1); }
+}
+
+@keyframes aura-drift-c {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(-4vmax, 6vmax, 0) scale(1.18); }
+}
+
+/* Calm interface for users who ask for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  .bg-aura span {
+    animation: none;
+  }
+}

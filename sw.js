@@ -1,10 +1,11 @@
 // Service Worker for PWA with robust network-first strategy
-const CACHE_NAME = "vardhaman-v13";
+const CACHE_NAME = "vardhaman-v14";
 const ASSETS = [
   "./",
   "./index.html",
   "./styles/tokens.css",
   "./styles/base.css",
+  "./styles/background.css",
   "./styles/layout.css",
   "./styles/components.css",
   "./styles/glass.css",
@@ -16,6 +17,7 @@ const ASSETS = [
   "./core/ui.js",
   "./core/utils.js",
   "./core/search.js",
+  "./core/chart-theme.js",
   "./core/error-overlay.js"
 ];
 

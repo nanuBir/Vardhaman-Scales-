@@ -22,7 +22,7 @@ export function renderInventoryView(containerEl) {
 
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px;">
         <div class="card" style="padding: 16px; text-align: center;">
-          <div style="font-size: 22px; font-weight: 700; color: var(--accent);">${products.length}</div>
+          <div style="font-size: 22px; font-weight: 700; color: var(--accent-ink);">${products.length}</div>
           <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">Total Products</div>
         </div>
         <div class="card" style="padding: 16px; text-align: center;">

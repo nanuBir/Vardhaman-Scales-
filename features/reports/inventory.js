@@ -12,7 +12,7 @@ export function renderInventoryReport(containerEl) {
   containerEl.innerHTML = `
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 24px;">
       <div class="card" style="padding: 16px;">
-        <div style="font-size: 24px; font-weight: 700; color: var(--accent);">${formatCurrency(totalVal)}</div>
+        <div style="font-size: 24px; font-weight: 700; color: var(--accent-ink);">${formatCurrency(totalVal)}</div>
         <div style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">Total Inventory Selling Value</div>
       </div>
       <div class="card" style="padding: 16px;">

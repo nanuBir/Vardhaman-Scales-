@@ -25,7 +25,7 @@ export function renderEngineerDashboard(containerEl) {
     <!-- Stat Boxes (Swipe-style) -->
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-bottom: 24px;">
       <div class="card stat-box" data-filter="assigned" style="cursor: pointer; padding: 16px; text-align: center;">
-        <div style="font-size: 22px; font-weight: 700; color: var(--accent);" id="stat-assigned">0</div>
+        <div style="font-size: 22px; font-weight: 700; color: var(--accent-ink);" id="stat-assigned">0</div>
         <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">Assigned to Me</div>
       </div>
       <div class="card stat-box" data-filter="open" style="cursor: pointer; padding: 16px; text-align: center;">
@@ -148,7 +148,7 @@ function renderEngineerTicketCards(tickets, tab, searchQuery) {
       <div class="card" style="display: flex; justify-content: space-between; align-items: center; padding: 16px; gap: 12px; flex-wrap: wrap;">
         <div style="flex: 1; min-width: 220px;">
           <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
-            <strong style="color: var(--accent); font-size: 15px;">${t.serviceNo}</strong>
+            <strong style="color: var(--accent-ink); font-size: 15px;">${t.serviceNo}</strong>
             <span class="badge badge-${t.status === 'Ready' ? 'success' : t.status === 'Waiting for Parts' ? 'danger' : 'warning'}">${t.status}</span>
             ${isOverdue ? `<span class="badge badge-danger">Overdue (${ageDays}d)</span>` : `<span style="font-size: 11px; color: var(--text-muted);">${ageDays} days old</span>`}
           </div>
@@ -207,7 +207,7 @@ function openEngineerTicketModal(ticket) {
       <div class="card glass" style="max-width: 600px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 24px;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
           <div>
-            <h3 style="font-size: 18px; color: var(--accent);">Ticket ${ticket.serviceNo}</h3>
+            <h3 style="font-size: 18px; color: var(--accent-ink);">Ticket ${ticket.serviceNo}</h3>
             <span style="font-size: 12px; color: var(--text-muted);">${ticket.brand} ${ticket.model} • Customer: ${ticket.customerName.split(" ")[0]}</span>
           </div>
           <span class="badge badge-${ticket.status === 'Ready' ? 'success' : 'warning'}">${ticket.status}</span>

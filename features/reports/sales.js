@@ -1,6 +1,7 @@
 // Sales Analytics Report Module
 import { store } from "../../core/state.js";
 import { formatCurrency } from "../../core/utils.js";
+import { getChartTheme, applyChartDefaults } from "../../core/chart-theme.js";
 import { getSales } from "../sales/sales.js";
 
 export function renderSalesReport(containerEl) {
@@ -14,7 +15,7 @@ export function renderSalesReport(containerEl) {
   containerEl.innerHTML = `
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 24px;">
       <div class="card" style="padding: 16px;">
-        <div style="font-size: 24px; font-weight: 700; color: var(--accent);">${formatCurrency(totalRev)}</div>
+        <div style="font-size: 24px; font-weight: 700; color: var(--accent-ink);">${formatCurrency(totalRev)}</div>
         <div style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">Total Sales Revenue</div>
       </div>
       ${showProfit ? `
@@ -37,10 +38,12 @@ export function renderSalesReport(containerEl) {
     </div>
   `;
 
-  // Render Chart.js
+  // Render Chart.js with the burgundy design tokens
   setTimeout(() => {
     const ctx = document.getElementById("salesChart")?.getContext("2d");
     if (ctx && window.Chart) {
+      const theme = getChartTheme();
+      applyChartDefaults(window.Chart);
       new Chart(ctx, {
         type: 'bar',
         data: {
@@ -48,14 +51,23 @@ export function renderSalesReport(containerEl) {
           datasets: [{
             label: 'Sales Revenue (₹)',
             data: sales.map(s => s.total),
-            backgroundColor: '#C96442',
+            backgroundColor: theme.palette[0],
+            hoverBackgroundColor: theme.palette[1],
             borderRadius: 6
           }]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          plugins: { legend: { display: false } }
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: theme.text } },
+            y: {
+              beginAtZero: true,
+              grid: { color: theme.grid },
+              ticks: { color: theme.text }
+            }
+          }
         }
       });
     }

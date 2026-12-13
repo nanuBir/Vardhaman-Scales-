@@ -1,34 +1,164 @@
+/* ============================================================
+   Vardhaman Scales — Design Tokens
+   Theme: iPhone Pro "deep burgundy / wine red" finish
+   ------------------------------------------------------------
+   Light + dark themes. Every visual value used by the app lives
+   here — never hardcode a color inside a feature file.
+   Accessibility: status text uses the *-ink tokens (WCAG AA on
+   glass); the base status colors are for fills, borders, icons.
+   ============================================================ */
+
 :root {
-  --bg: #FAF9F5;
-  --surface: #FFFFFF;
-  --surface-2: #F1EFE8;
-  --border: rgba(0, 0, 0, 0.08);
-  --text: #1F1E1D;
-  --text-muted: #6B675F;
-  --accent: #C96442;
-  --accent-hover: #B55535;
-  --success: #3B7A57;
-  --warning: #D9822B;
-  --danger: #C53030;
-  --info: #3182CE;
-  --shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-  --radius: 16px;
+  color-scheme: light;
+
+  /* ---- Base surfaces ------------------------------------------------ */
+  --bg: #F6F1F2;                        /* very light warm rose-grey   */
+  --bg-elevated: #FFFFFF;
+  --surface: rgba(255, 255, 255, 0.62); /* liquid glass                */
+  --surface-2: #EDE5E7;
+  --surface-solid: #FFFFFF;             /* dense tables / print preview */
+
+  /* ---- Liquid glass ------------------------------------------------- */
+  --glass-blur: blur(20px) saturate(160%);
+  --glass-border: rgba(255, 255, 255, 0.55);
+  --glass-rim: inset 0 1px 0 rgba(255, 150, 165, 0.45);
+  --glass-glow: 0 12px 40px rgba(74, 21, 32, 0.10);
+
+  /* ---- Drifting background auras (deep wine -> burgundy) ------------ */
+  --blob-1: rgba(142, 47, 63, 0.16);
+  --blob-2: rgba(74, 21, 32, 0.12);
+  --blob-3: rgba(214, 69, 88, 0.10);
+  --blob-blur: 70px;
+
+  /* ---- Text --------------------------------------------------------- */
+  --text: #1D1214;
+  --text-muted: #6E5A5E;
+  --text-on-accent: #FFFFFF;
+  --text-on-dark: #F7ECEE;
+
+  /* ---- Accent: deep burgundy / wine red ----------------------------- */
+  --accent: #8E2F3F;
+  --accent-hover: #A33A4C;
+  --accent-pressed: #6F2230;
+  --accent-ink: #8E2F3F;                /* accent-colored text (AA)    */
+  --accent-soft: rgba(142, 47, 63, 0.12);
+  --accent-glow: rgba(214, 69, 88, 0.35);
+  --accent-glow-strong: rgba(214, 69, 88, 0.55);
+  --accent-rim: rgba(214, 69, 88, 0.22);
+
+  /* ---- Primary button ----------------------------------------------- */
+  --btn-primary-bg: linear-gradient(135deg, var(--accent-hover), var(--accent-pressed));
+  --btn-primary-color: #FFFFFF;
+  --btn-primary-shadow: 0 4px 14px var(--accent-glow);
+  --btn-primary-shadow-hover: 0 8px 22px var(--accent-glow-strong);
+  --btn-hover-brightness: 1.08;
+
+  /* ---- Status: fills / icons (base) + text (ink, AA) ---------------- */
+  --success: #2E7D32;
+  --success-ink: #2E7D32;
+  --success-soft: rgba(46, 125, 50, 0.14);
+  --warning: #ED6C02;
+  --warning-ink: #8A4B00;
+  --warning-soft: rgba(237, 108, 2, 0.14);
+  --danger: #D13438;                    /* destructive, clearly != accent */
+  --danger-ink: #B02A2F;
+  --danger-soft: rgba(209, 52, 56, 0.12);
+  --danger-ring: rgba(209, 52, 56, 0.45);
+  --info: #0288D1;
+  --info-ink: #01689E;
+  --info-soft: rgba(2, 136, 209, 0.12);
+
+  /* ---- Charts ------------------------------------------------------- */
+  --chart-1: var(--accent);             /* primary series              */
+  --chart-2: #E58AA0;                   /* rose                        */
+  --chart-3: #6F2230;                   /* muted wine                  */
+  --chart-4: #8A7A7E;                   /* warm grey                   */
+  --chart-5: #B79CA2;                   /* light warm grey             */
+  --chart-profit: var(--success);
+  --chart-loss: var(--danger);
+  --chart-grid: rgba(29, 18, 20, 0.08);
+  --chart-text: #6E5A5E;
+
+  /* ---- Borders, focus, controls ------------------------------------- */
+  --border: var(--glass-border);
+  --border-strong: rgba(142, 47, 63, 0.22);
+  --focus-ring: rgba(214, 69, 88, 0.35);
+  --switch-off: #E2D6D9;
+  --switch-knob: #FFFFFF;
+
+  /* ---- Shape, elevation, motion ------------------------------------- */
   --radius-sm: 10px;
+  --radius: 16px;
   --radius-lg: 24px;
+  --shadow: 0 4px 20px rgba(142, 47, 63, 0.08);
+  --transition: 180ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 [data-theme="dark"] {
-  --bg: #1F1E1D;
-  --surface: #2A2927;
-  --surface-2: #323130;
-  --border: rgba(255, 255, 255, 0.09);
-  --text: #ECE9E1;
-  --text-muted: #A8A398;
-  --accent: #D97757;
-  --accent-hover: #E88868;
-  --success: #48BB78;
-  --warning: #ED8936;
-  --danger: #E53E3E;
-  --info: #63B3ED;
-  --shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  color-scheme: dark;
+
+  --bg: #12080A;                        /* near-black, red undertone   */
+  --bg-elevated: #1E0F13;
+  --surface: rgba(48, 18, 24, 0.55);
+  --surface-2: #2A141A;
+  --surface-solid: #1E0F13;
+
+  --glass-border: rgba(255, 150, 165, 0.25);
+  --glass-rim: inset 0 1px 0 rgba(255, 150, 165, 0.35);
+  --glass-glow: 0 12px 44px rgba(0, 0, 0, 0.50);
+
+  --blob-1: rgba(142, 47, 63, 0.45);
+  --blob-2: rgba(74, 21, 32, 0.55);
+  --blob-3: rgba(214, 69, 88, 0.22);
+  --blob-blur: 80px;
+
+  --text: #F7ECEE;
+  --text-muted: #B79CA2;
+
+  --accent: #C2415A;
+  --accent-hover: #D9546C;
+  --accent-pressed: #9E2F45;
+  --accent-ink: #E4697F;                /* 6.0:1 on bg, 5.4:1 on cards  */
+  --accent-soft: rgba(194, 65, 90, 0.18);
+  --accent-glow: rgba(255, 90, 110, 0.40);
+  --accent-glow-strong: rgba(255, 90, 110, 0.55);
+  --accent-rim: rgba(255, 150, 165, 0.35);
+
+  /* White label on --accent-hover (#D9546C) is only 3.9:1, so the dark
+     gradient starts at --accent (5.0:1); hover adds glow + lift instead. */
+  --btn-primary-bg: linear-gradient(135deg, var(--accent), var(--accent-pressed));
+  --btn-primary-shadow: 0 4px 16px var(--accent-glow);
+  --btn-primary-shadow-hover: 0 8px 26px var(--accent-glow-strong);
+  --btn-hover-brightness: 1.10;
+
+  --success: #43A047;
+  --success-ink: #6FD37A;
+  --success-soft: rgba(67, 160, 71, 0.16);
+  --warning: #FFA726;
+  --warning-ink: #FFC46B;
+  --warning-soft: rgba(255, 167, 38, 0.16);
+  --danger: #FF6B6B;
+  --danger-ink: #FF9A9A;
+  --danger-soft: rgba(255, 107, 107, 0.14);
+  --danger-ring: rgba(255, 107, 107, 0.45);
+  --info: #29B6F6;
+  --info-ink: #7FD4FF;
+  --info-soft: rgba(41, 182, 246, 0.14);
+
+  --chart-1: var(--accent);
+  --chart-2: #E58AA0;
+  --chart-3: #6F2230;
+  --chart-4: #B79CA2;
+  --chart-5: #8A7A7E;
+  --chart-profit: var(--success);
+  --chart-loss: var(--danger);
+  --chart-grid: rgba(255, 150, 165, 0.12);
+  --chart-text: #B79CA2;
+
+  --border-strong: rgba(255, 150, 165, 0.30);
+  --focus-ring: rgba(255, 90, 110, 0.45);
+  --switch-off: #3A1C22;
+  --switch-knob: #FFFFFF;
+
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.40);
 }

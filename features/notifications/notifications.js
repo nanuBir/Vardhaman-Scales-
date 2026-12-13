@@ -15,7 +15,7 @@ export function renderNotificationsView(containerEl) {
       ${notifications.map(n => `
         <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; background: var(--surface-2); border-radius: var(--radius-sm);">
           <div>
-            <strong style="color: var(--accent);">${n.title}</strong>
+            <strong style="color: var(--accent-ink);">${n.title}</strong>
             <div style="font-size: 13px; color: var(--text); margin-top: 2px;">${n.message}</div>
           </div>
           <span style="font-size: 11px; color: var(--text-muted);">${n.time}</span>

@@ -69,20 +69,44 @@
 }
 
 .nav-item {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 12px;
+  min-height: 44px;
   padding: 10px 14px;
   border-radius: var(--radius-sm);
   color: var(--text-muted);
   font-weight: 500;
   text-decoration: none;
-  transition: all 0.2s;
+  transition: background-color var(--transition), color var(--transition);
 }
 
-.nav-item:hover, .nav-item.active {
+.nav-item:hover {
   background-color: var(--surface-2);
   color: var(--text);
+}
+
+/* Active nav pill — burgundy tint + glowing edge marker */
+.nav-item.active {
+  background-color: var(--accent-soft);
+  color: var(--accent-ink);
+  font-weight: 600;
+  
+  box-shadow: inset 0 1px 0 var(--accent-rim);
+}
+
+.nav-item.active::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent-glow);
 }
 
 .sidebar-footer {
@@ -163,23 +187,53 @@
   text-decoration: none;
   flex: 1;
   height: 100%;
+  transition: color var(--transition);
 }
 
 .mobile-nav-item.active {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .fab-center {
   width: 48px;
   height: 48px;
-  background-color: var(--accent);
-  color: #fff;
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-color);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 12px rgba(201, 100, 66, 0.4);
   margin-top: -16px;
+  box-shadow: 0 6px 18px var(--accent-glow), inset 0 1px 0 var(--accent-rim);
+  transition: transform var(--transition), filter var(--transition),
+              box-shadow var(--transition);
+}
+
+.fab-center:hover {
+  filter: brightness(var(--btn-hover-brightness));
+  box-shadow: 0 8px 24px var(--accent-glow-strong), inset 0 1px 0 var(--accent-rim);
+}
+
+.fab-center:active {
+  transform: scale(0.97);
+}
+
+/* Glass edge treatment: the shared .glass class adds a full 1px border,
+   these restore the single edge each chrome surface had before. */
+aside.sidebar.glass {
+  border: none;
+  border-right: 1px solid var(--glass-border);
+}
+
+header.top-header.glass,
+header.mobile-header.glass {
+  border: none;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+nav.mobile-bottom-nav.glass {
+  border: none;
+  border-top: 1px solid var(--glass-border);
 }
 
 @media (max-width: 900px) {

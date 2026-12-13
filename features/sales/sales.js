@@ -84,7 +84,7 @@ function renderSalesRows(sales) {
   }
   return sales.map(s => `
     <tr style="border-bottom: 1px solid var(--border);">
-      <td style="padding: 12px; font-weight: 600; color: var(--accent);">${s.invoiceNo}</td>
+      <td style="padding: 12px; font-weight: 600; color: var(--accent-ink);">${s.invoiceNo}</td>
       <td style="padding: 12px; font-size: 12px; color: var(--text-muted);">${new Date(s.createdAt).toLocaleDateString()}</td>
       <td style="padding: 12px;">${s.customerName}<br><span style="font-size: 11px; color: var(--text-muted);">${s.mobile}</span></td>
       <td style="padding: 12px; font-weight: 600;">${formatCurrency(s.total)}</td>
@@ -191,7 +191,7 @@ function openNewSaleModal() {
 
           <div style="display: flex; justify-content: flex-end; gap: 16px; align-items: center; font-size: 14px;">
             <div>Discount (₹): <input type="number" id="sale-discount" value="0" style="width: 90px; margin-left: 6px; display: inline-block;"></div>
-            <div><strong>Grand Total: </strong><span id="sale-grand-total" style="color: var(--accent); font-size: 18px; font-weight: 700;">${formatCurrency(total)}</span></div>
+            <div><strong>Grand Total: </strong><span id="sale-grand-total" style="color: var(--accent-ink); font-size: 18px; font-weight: 700;">${formatCurrency(total)}</span></div>
           </div>
 
           <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 10px;">

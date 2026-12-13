@@ -100,7 +100,7 @@ function renderHistoryRows(items) {
     <tr style="border-bottom: 1px solid var(--border);">
       <td style="padding: 12px; font-size: 12px; color: var(--text-muted);">${new Date(item.date).toLocaleString()}</td>
       <td style="padding: 12px;"><span class="badge badge-success">${item.type}</span></td>
-      <td style="padding: 12px; font-weight: 600; color: var(--accent);">${item.ref}</td>
+      <td style="padding: 12px; font-weight: 600; color: var(--accent-ink);">${item.ref}</td>
       <td style="padding: 12px; font-weight: 500;">${item.title}</td>
       <td style="padding: 12px;"><span class="badge badge-warning">${item.status}</span></td>
       <td style="padding: 12px; font-weight: 600;">${item.amount ? formatCurrency(item.amount) : 'N/A'}</td>

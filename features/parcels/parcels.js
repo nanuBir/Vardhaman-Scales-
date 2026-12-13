@@ -98,7 +98,7 @@ function renderParcelRows(parcels) {
   }
   return parcels.map(p => `
     <tr style="border-bottom: 1px solid var(--border);">
-      <td style="padding: 12px; font-weight: 600; color: var(--accent);">${p.lrNo}</td>
+      <td style="padding: 12px; font-weight: 600; color: var(--accent-ink);">${p.lrNo}</td>
       <td style="padding: 12px;"><span class="badge badge-success">${p.partner}</span></td>
       <td style="padding: 12px;">${p.customerName} (${p.city})<br><span style="font-size: 11px; color: var(--text-muted);">${p.mobile}</span></td>
       <td style="padding: 12px;">Freight: ${formatCurrency(p.freight)}<br>${p.codAmount > 0 ? 'COD: ' + formatCurrency(p.codAmount) : 'Paid'}</td>
@@ -231,7 +231,7 @@ function openParcelDetailModal(p) {
   modal.innerHTML = `
     <div class="card glass" style="max-width: 520px; width: 100%; padding: 24px;">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
-        <h3 style="color: var(--accent);">Parcel ${p.lrNo}</h3>
+        <h3 style="color: var(--accent-ink);">Parcel ${p.lrNo}</h3>
         <span class="badge badge-success">${p.status}</span>
       </div>
       <div style="font-size: 13px; display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; background: var(--surface-2); padding: 14px; border-radius: var(--radius-sm);">

@@ -1,16 +1,30 @@
+/* ============================================================
+   Liquid glass — translucent surfaces with a glowing red rim
+   light on the top edge (iPhone Pro style). Used by the header,
+   side panel, bottom nav, cards, modals and bottom sheets.
+   ============================================================ */
+
 .glass {
-  background: rgba(255, 255, 255, 0.75);
-  backdrop-filter: blur(20px) saturate(160%);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
-  border: 1px solid var(--border);
+  background: var(--surface);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-rim), var(--glass-glow);
 }
 
-[data-theme="dark"] .glass {
-  background: rgba(42, 41, 39, 0.75);
-}
-
-@supports not (backdrop-filter: blur(20px)) {
-  .glass {
-    background-color: var(--surface);
+/* No backdrop-filter (old WebView / Firefox without support):
+   fall back to a solid, still-readable surface. */
+@supports not ((backdrop-filter: blur(20px)) or (-webkit-backdrop-filter: blur(20px))) {
+  .glass,
+  .card,
+  .section-card {
+    background-color: var(--surface-solid);
   }
+}
+
+/* Modal / bottom-sheet scrim behind glass panels */
+.glass-scrim {
+  background: rgba(18, 8, 10, 0.45);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
 }

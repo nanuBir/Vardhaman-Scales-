@@ -1,6 +1,6 @@
 # Vardhaman Scales — Offline Shop Management App
 
-Service Center + Inventory + Sales + Parcels management system designed for small retail and repair shops in India. Built with modular vanilla JavaScript (ES modules), CSS tokens with Claude AI warm minimal aesthetic and liquid glass effects, and Firebase backend.
+Service Center + Inventory + Sales + Parcels management system designed for small retail and repair shops in India. Built with modular vanilla JavaScript (ES modules), a deep burgundy / wine-red liquid-glass design system (tokens in `styles/tokens.css`, see `docs/DESIGN_SYSTEM.md`), and Firebase backend.
 
 ## 1. Setup & Deployment (GitHub Pages)
 1. **GitHub Repository**: Push this repository to GitHub under your repository (e.g. `Vardhaman-Scales-`).

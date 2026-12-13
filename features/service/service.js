@@ -99,7 +99,7 @@ function renderTicketsRows(tickets) {
   }
   return tickets.map(t => `
     <tr style="border-bottom: 1px solid var(--border);">
-      <td style="padding: 12px; font-weight: 600; color: var(--accent);">${t.serviceNo}</td>
+      <td style="padding: 12px; font-weight: 600; color: var(--accent-ink);">${t.serviceNo}</td>
       <td style="padding: 12px;">${t.customerName}<br><span style="font-size: 12px; color: var(--text-muted);">${t.mobile}</span></td>
       <td style="padding: 12px;">${t.model}</td>
       <td style="padding: 12px;">${t.problem}</td>

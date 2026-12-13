@@ -7,7 +7,7 @@ export function renderAuthView(containerEl) {
     <div style="max-width: 420px; margin: 60px auto;">
       <div class="card glass" style="padding: 32px;">
         <div style="text-align: center; margin-bottom: 24px;">
-          <h2 style="color: var(--accent); font-size: 24px; font-weight: 600;">Vardhaman Scales</h2>
+          <h2 style="color: var(--accent-ink); font-size: 24px; font-weight: 600;">Vardhaman Scales</h2>
           <p style="color: var(--text-muted); font-size: 14px; margin-top: 6px;">Sign in to your shop workspace</p>
         </div>
         
