@@ -12,9 +12,9 @@ export function renderEngineerDashboard(containerEl) {
   const tickets = getTickets();
 
   containerEl.innerHTML = `
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
+    <div class="page-header">
       <div>
-        <h2 style="font-size: 20px; font-weight: 600;">Engineer Workspace</h2>
+        <h2>Engineer Workspace</h2>
         <p style="color: var(--text-muted); font-size: 13px;">Assigned repairs & diagnostics</p>
       </div>
       <button class="btn btn-primary" id="eng-scan-btn" style="display: flex; align-items: center; gap: 8px;">
@@ -23,21 +23,21 @@ export function renderEngineerDashboard(containerEl) {
     </div>
 
     <!-- Stat Boxes (Swipe-style) -->
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-bottom: 24px;">
+    <div class="stat-grid">
       <div class="card stat-box" data-filter="assigned" style="cursor: pointer; padding: 16px; text-align: center;">
-        <div style="font-size: 22px; font-weight: 700; color: var(--accent-ink);" id="stat-assigned">0</div>
+        <div style="font-size: var(--font-stat); font-weight: 700; color: var(--accent-ink);" id="stat-assigned">0</div>
         <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">Assigned to Me</div>
       </div>
       <div class="card stat-box" data-filter="open" style="cursor: pointer; padding: 16px; text-align: center;">
-        <div style="font-size: 22px; font-weight: 700; color: var(--warning);" id="stat-open">0</div>
+        <div style="font-size: var(--font-stat); font-weight: 700; color: var(--warning);" id="stat-open">0</div>
         <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">Open</div>
       </div>
       <div class="card stat-box" data-filter="parts" style="cursor: pointer; padding: 16px; text-align: center;">
-        <div style="font-size: 22px; font-weight: 700; color: var(--danger);" id="stat-parts">0</div>
+        <div style="font-size: var(--font-stat); font-weight: 700; color: var(--danger);" id="stat-parts">0</div>
         <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">Waiting for Parts</div>
       </div>
       <div class="card stat-box" data-filter="ready" style="cursor: pointer; padding: 16px; text-align: center;">
-        <div style="font-size: 22px; font-weight: 700; color: var(--success);" id="stat-ready">0</div>
+        <div style="font-size: var(--font-stat); font-weight: 700; color: var(--success);" id="stat-ready">0</div>
         <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">Ready</div>
       </div>
     </div>
@@ -194,7 +194,7 @@ function handleScannedCode(code) {
 
 function openEngineerTicketModal(ticket) {
   const modal = document.createElement("div");
-  modal.style.cssText = "position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 16px;";
+  modal.className = "modal-overlay";
   
   let partsList = ticket.parts || [];
   let photosList = ticket.photos || [];
@@ -204,8 +204,8 @@ function openEngineerTicketModal(ticket) {
     const finalAmount = (ticket.estimateAmount || 0) + partsTotal;
 
     modal.innerHTML = `
-      <div class="card glass" style="max-width: 600px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 24px;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+      <div class="modal-card" style="max-width: 600px; width: 100%; max-height: 90vh; overflow-y: auto; ">
+        <div class="page-header">
           <div>
             <h3 style="font-size: 18px; color: var(--accent-ink);">Ticket ${ticket.serviceNo}</h3>
             <span style="font-size: 12px; color: var(--text-muted);">${ticket.brand} ${ticket.model} • Customer: ${ticket.customerName.split(" ")[0]}</span>
@@ -242,7 +242,7 @@ function openEngineerTicketModal(ticket) {
           <div>
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
               <label style="font-size: 13px; font-weight: 500;">Parts / Charges Used</label>
-              <button type="button" class="btn" id="add-part-btn" style="padding: 2px 8px; font-size: 11px;">+ Add Part</button>
+              <button type="button" class="btn" id="add-part-btn" style="padding: 2px 7px; font-size: 11px;" class="btn-sm">+ Add Part</button>
             </div>
             <div id="parts-container" style="display: flex; flex-direction: column; gap: 6px;">
               ${partsList.length === 0 ? '<div style="font-size: 12px; color: var(--text-muted);">No extra parts added yet.</div>' : 

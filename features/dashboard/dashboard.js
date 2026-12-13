@@ -154,14 +154,45 @@ export function renderDashboardView(containerEl) {
     ? nameBase.charAt(0).toUpperCase() + nameBase.slice(1)
     : "Owner";
 
+  const actions = [
+    { href: "#/service", icon: "wrench", label: "New service", module: "service", tone: "service" },
+    { href: "#/sales", icon: "shopping-cart", label: "New sale", module: "sales", tone: "sales" },
+    { href: "#/inventory", icon: "package", label: "Stock add", module: "inventory", tone: "stock" },
+    { href: "#/parcels", icon: "truck", label: "Parcels", module: "parcels", tone: "parcel" },
+    { href: "#/pending-orders", icon: "clock", label: "Orders", module: "pending-orders", tone: "order" },
+    { href: "#/customers", icon: "users", label: "Customers", module: "customers", tone: "customer" },
+    { href: "#/reports", icon: "bar-chart-3", label: "Reports", module: "reports", tone: "report" },
+    { href: "#/settings", icon: "settings", label: "Settings", module: "settings", tone: "settings" },
+    { href: "#/engineer", icon: "clipboard-list", label: "My queue", module: "engineer", tone: "service", roles: ["engineer"] }
+  ]
+    .filter((action) => checkPermission(role, action.module))
+    .filter((action) => !action.roles || action.roles.includes(role));
+
   containerEl.innerHTML = `
-    <div class="report-hero">
+    <div class="dash-hero">
       <div>
+        <p class="dash-hero__eyebrow">${todayLabel()}</p>
         <h2>${greeting()}, ${escapeHtml(displayName)}</h2>
-        <p>${todayLabel()} · Here is how the shop is doing right now.</p>
+        <p class="dash-hero__sub">Here is how the shop is doing right now.</p>
       </div>
-      <div data-slot="meta"></div>
+      <div class="dash-hero__meta" data-slot="meta"></div>
     </div>
+
+    <section class="card action-dock" aria-label="Quick actions">
+      <div class="action-dock__head">
+        <h3>Quick actions</h3>
+        <a class="action-dock__more" href="#/history">
+          Search <i data-lucide="chevron-right"></i>
+        </a>
+      </div>
+      <div class="action-grid">
+        ${actions.map((action) => `
+          <a href="${action.href}" class="action-tile" data-tone="${action.tone}">
+            <span class="action-tile__icon"><i data-lucide="${action.icon}"></i></span>
+            <span class="action-tile__label">${action.label}</span>
+          </a>`).join("")}
+      </div>
+    </section>
 
     <div class="quick-stats" data-slot="today"></div>
     <div data-slot="kpi"></div>
@@ -171,28 +202,7 @@ export function renderDashboardView(containerEl) {
       <div class="chart-grid" data-slot="charts"></div>
     </div>
 
-    <div class="dash-bottom">
-      <section class="card dash-attention" data-slot="attention"></section>
-      <section class="card dash-actions">
-        <h3 style="font-size:16px; margin-bottom:14px;">Quick actions</h3>
-        <div class="dash-actions__grid">
-          ${[
-            { href: "#/service", icon: "wrench", label: "New service", module: "service" },
-            { href: "#/sales", icon: "shopping-cart", label: "New sale", module: "sales" },
-            { href: "#/inventory", icon: "package", label: "Stock add", module: "inventory" },
-            { href: "#/parcels", icon: "truck", label: "Parcels", module: "parcels" },
-            { href: "#/reports", icon: "bar-chart-3", label: "Full reports", module: "reports" },
-            { href: "#/settings", icon: "settings", label: "Demo data", module: "settings" }
-          ]
-            .filter((action) => checkPermission(role, action.module))
-            .map((action) => `
-              <a href="${action.href}" class="dash-action">
-                <i data-lucide="${action.icon}" size="22"></i><span>${action.label}</span>
-              </a>`)
-            .join("")}
-        </div>
-      </section>
-    </div>
+    <section class="card dash-attention" data-slot="attention"></section>
   `;
 
   const metaSlot = containerEl.querySelector('[data-slot="meta"]');
@@ -257,7 +267,7 @@ export function renderDashboardView(containerEl) {
     const attention = attentionItems(ctx, role);
     attentionSlot.innerHTML = `
       <div class="dash-attention__head">
-        <h3 style="font-size:16px;">Needs attention</h3>
+        <h3>Needs attention</h3>
         <span class="badge ${attention.length ? "badge-danger" : "badge-success"}">${attention.length ? `${attention.length} items` : "All clear"}</span>
       </div>
       ${attention.length
@@ -271,7 +281,7 @@ export function renderDashboardView(containerEl) {
                 </span>
               </a>
             </li>`).join("")}</ul>`
-        : '<p style="color: var(--text-muted); font-size: 13px;">No overdue services, late parcels or waiting orders. 🎉</p>'}
+        : '<p class="page-subtitle">No overdue services, late parcels or waiting orders. 🎉</p>'}
     `;
 
     if (window.lucide) lucide.createIcons();

@@ -12,20 +12,20 @@
 
 | Token | Value | Use |
 |---|---|---|
-| `--bg` | `#F6F1F2` | Page background (very light warm rose-grey) |
-| `--surface` | `rgba(255,255,255,0.62)` | Liquid glass surfaces |
-| `--surface-2` | `#EDE5E7` | Secondary chips, hover fills |
-| `--glass-border` | `rgba(255,255,255,0.55)` | 1px glass border |
-| `--glass-rim` | `inset 0 1px 0 rgba(255,150,165,0.45)` | Glowing rim light (top edge) |
-| `--text` | `#1D1214` | Primary text — 16.4:1 on `--bg` |
-| `--text-muted` | `#6E5A5E` | Secondary text — 5.7:1 on `--bg` |
+| `--bg` | `#F7F3F4` | Page background (very light warm rose-grey) |
+| `--surface` | `rgba(255,255,255,0.66)` | Liquid glass surfaces |
+| `--surface-2` | `#EFE8EA` | Secondary chips, hover fills |
+| `--glass-border` | `rgba(255,255,255,0.60)` | 1px glass border |
+| `--glass-rim` | `inset 0 1px 0 rgba(255,255,255,0.65)` | Glowing rim light (top edge) |
+| `--text` | `#191013` | Primary text — 17.2:1 on `--bg` |
+| `--text-muted` | `#6B595D` | Secondary text — 5.8:1 on `--bg` |
 | `--accent` | `#8E2F3F` | Brand accent (deep burgundy) |
 | `--accent-hover` | `#A33A4C` | Hover |
 | `--accent-pressed` | `#6F2230` | Pressed / gradient end |
 | `--accent-ink` | `#8E2F3F` | Accent-colored **text** (7.2:1 on `--bg`) |
-| `--accent-soft` | `rgba(142,47,63,0.12)` | Tinted backgrounds, chips, nav pill |
-| `--accent-glow` | `rgba(214,69,88,0.35)` | Soft glow / button shadow |
-| `--accent-rim` | `rgba(214,69,88,0.22)` | Inner rim light |
+| `--accent-soft` | `rgba(142,47,63,0.10)` | Tinted backgrounds, chips, nav pill |
+| `--accent-glow` | `rgba(214,69,88,0.30)` | Soft glow / button shadow |
+| `--accent-rim` | `rgba(214,69,88,0.20)` | Inner rim light |
 
 ### Dark mode (`[data-theme="dark"]`)
 
@@ -33,19 +33,19 @@
 |---|---|---|
 | `--bg` | `#12080A` | Near-black with red undertone |
 | `--bg-elevated` | `#1E0F13` | Raised solid surfaces |
-| `--surface` | `rgba(48,18,24,0.55)` | Liquid glass |
+| `--surface` | `rgba(48,18,24,0.58)` | Liquid glass |
 | `--surface-2` | `#2A141A` | Secondary fills |
-| `--glass-border` | `rgba(255,150,165,0.25)` | 1px glass border |
-| `--glass-rim` | `inset 0 1px 0 rgba(255,150,165,0.35)` | Glowing rim light |
+| `--glass-border` | `rgba(255,150,165,0.18)` | 1px glass border |
+| `--glass-rim` | `inset 0 1px 0 rgba(255,150,165,0.22)` | Glowing rim light |
 | `--text` | `#F7ECEE` | Primary text — 17.1:1 on `--bg` |
 | `--text-muted` | `#B79CA2` | Secondary text — 7.8:1 on `--bg`, 6.8:1 on cards |
 | `--accent` | `#C2415A` | Brand accent |
 | `--accent-hover` | `#D9546C` | Hover |
 | `--accent-pressed` | `#9E2F45` | Pressed / gradient end |
 | `--accent-ink` | `#E4697F` | Accent **text** — 6.2:1 on bg, 5.5:1 on cards |
-| `--accent-soft` | `rgba(194,65,90,0.18)` | Tinted backgrounds, chips |
-| `--accent-glow` | `rgba(255,90,110,0.40)` | Glow / shadows |
-| `--accent-rim` | `rgba(255,150,165,0.35)` | Inner rim light |
+| `--accent-soft` | `rgba(194,65,90,0.16)` | Tinted backgrounds, chips |
+| `--accent-glow` | `rgba(255,90,110,0.32)` | Glow / shadows |
+| `--accent-rim` | `rgba(255,150,165,0.28)` | Inner rim light |
 
 ### Status colors — always semantic, never the accent
 
@@ -62,6 +62,34 @@ Danger is intentionally a **crimson/red that is not the burgundy accent** and de
 are **outlined** (`.btn-danger`), so they can never be confused with a primary button.
 
 ---
+
+## 1a. Scale, spacing & motion
+
+The app is intentionally **compact and calm** — a data tool, not a zoomed-in marketing page.
+
+| Token | Value | Use |
+|---|---|---|
+| `--font-body` | `14px` | Base body text |
+| `--font-page-title` | `18px` | Page and section page titles |
+| `--font-hero` | `22px` | Dashboard greeting / auth brand |
+| `--font-section-title` | `13px` | Card section headings |
+| `--font-stat` | `19px` | Big numbers in KPI/stat cards |
+| `--font-small` | `12px` | Captions, table meta |
+| `--font-tiny` | `10.5px` | Eyebrows, uppercase labels |
+| `--radius-sm` | `8px` | Buttons, inputs, nav items |
+| `--radius` | `12px` | Cards, chart cards |
+| `--radius-lg` | `18px` | Modals, drawers |
+| `--radius-xl` | `24px` | Floating bottom nav |
+| `--space-1…8` | `4…40px` | 4px spacing grid |
+
+Rules:
+
+1. **No hover zoom.** Hover changes tint, border or shadow — never `scale()` or `translateY()` on cards. Press states may scale to `0.985`.
+2. **Hairline borders + soft shadow.** Glass cards use `--glass-rim` plus one low-opacity shadow; elevation comes from blur and rim light, not heavy drop shadows.
+3. **One type ramp.** Page titles are 18px, stats 19px, body 14px. Feature files inherit from `base.css` or use `--font-*` tokens.
+4. **Content canvas** is capped at `1320px` with `28px` side padding on desktop and `14px` on phones, so wide screens breathe instead of stretching edge to edge.
+5. **Motion** uses `--transition` (160ms) for state and `--ease-out` (260ms) for surfaces; everything collapses under `prefers-reduced-motion`.
+6. **Tables** are 13px with 9–10px vertical cell padding and uppercase 10.5px headers; empty rows use the centered `td[colspan]` style.
 
 ## 2. Liquid glass + glowing rim light
 
@@ -144,7 +172,7 @@ The dark gradient therefore starts at `--accent` (`#C2415A`, 5.0:1) and hover co
 | Dark: `--accent-ink` on `--surface-2` | 5.46:1 |
 | Dark: `--text-muted` on `--bg` | 7.79:1 |
 
-* Touch targets are at least 44px (`min-height` on buttons, nav items, inputs).
+* Desktop controls sit at 34–36px (compact, pro density); touch controls (`.mobile-nav-item`, 44px) keep a comfortable tap area.
 * Motion respects `prefers-reduced-motion`.
 * Status is never conveyed by color alone — every badge has a text label.
 
@@ -156,7 +184,8 @@ styles/base.css         reset, typography, selection, focus, scrollbar
 styles/background.css   drifting burgundy aura blobs
 styles/glass.css        .glass surface + fallback
 styles/layout.css       sidebar, headers, nav pill, bottom nav, FAB
-styles/components.css   buttons, cards, tiles, badges, forms, chips, progress, switch
+styles/components.css   buttons, cards, page headers, tables, badges, forms, modals, switch
+features/dashboard/dashboard.css  dashboard hero, PhonePe-style action dock, attention list
 styles/print.css        print-only black & white rules
 core/theme.js           light/dark switch + meta theme-color sync
 core/chart-theme.js     Chart.js palette from tokens

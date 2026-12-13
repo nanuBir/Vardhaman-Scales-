@@ -41,9 +41,9 @@ export function addCustomer(c) {
 
 export function renderCustomersView(containerEl) {
   containerEl.innerHTML = `
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
+    <div class="page-header">
       <div>
-        <h2 style="font-size: 20px; font-weight: 600;">Customers Management</h2>
+        <h2>Customers Management</h2>
         <p style="color: var(--text-muted); font-size: 13px;">Manage customer directory, ledgers, and contact history</p>
       </div>
       <button class="btn btn-primary" id="add-cust-btn">+ Add Customer</button>
@@ -58,12 +58,12 @@ export function renderCustomersView(containerEl) {
         <table style="width: 100%; border-collapse: collapse; text-align: left;">
           <thead>
             <tr style="border-bottom: 1px solid var(--border); color: var(--text-muted); font-size: 13px;">
-              <th style="padding: 12px;">Customer Name</th>
-              <th style="padding: 12px;">Mobile</th>
-              <th style="padding: 12px;">Address</th>
-              <th style="padding: 12px;">Total Business</th>
-              <th style="padding: 12px;">Due Balance</th>
-              <th style="padding: 12px;">Actions</th>
+              <th>Customer Name</th>
+              <th>Mobile</th>
+              <th>Address</th>
+              <th>Total Business</th>
+              <th>Due Balance</th>
+              <th>Actions</th>
             </tr>
           </thead>
           <tbody id="cust-tbody">
@@ -87,18 +87,18 @@ export function renderCustomersView(containerEl) {
 
 function renderCustomerRows(customers) {
   if (customers.length === 0) {
-    return `<tr><td colspan="6" style="padding: 24px; text-align: center; color: var(--text-muted);">No customers found.</td></tr>`;
+    return `<tr><td colspan="6" style="padding: 18px; text-align: center; color: var(--text-muted);">No customers found.</td></tr>`;
   }
   return customers.map(c => `
     <tr style="border-bottom: 1px solid var(--border);">
-      <td style="padding: 12px; font-weight: 600;">${c.name}</td>
-      <td style="padding: 12px;">${c.mobile}</td>
-      <td style="padding: 12px; font-size: 13px; color: var(--text-muted);">${c.address || 'N/A'}</td>
-      <td style="padding: 12px;">${formatCurrency(c.totalBusiness || 0)}</td>
-      <td style="padding: 12px;"><span style="color: ${c.totalDue > 0 ? 'var(--danger)' : 'var(--success)'}; font-weight: 600;">${formatCurrency(c.totalDue || 0)}</span></td>
-      <td style="padding: 12px; display: flex; gap: 6px; flex-wrap: wrap;">
-        <a href="tel:${c.mobile}" class="btn" style="padding: 4px 8px; font-size: 12px;">📞 Call</a>
-        <a href="https://wa.me/91${c.mobile}" target="_blank" class="btn" style="padding: 4px 8px; font-size: 12px; background: #25D366; color: #fff;">💬 WA</a>
+      <td style="font-weight: 600;">${c.name}</td>
+      <td>${c.mobile}</td>
+      <td style="font-size: 13px; color: var(--text-muted);">${c.address || 'N/A'}</td>
+      <td>${formatCurrency(c.totalBusiness || 0)}</td>
+      <td><span style="color: ${c.totalDue > 0 ? 'var(--danger)' : 'var(--success)'}; font-weight: 600;">${formatCurrency(c.totalDue || 0)}</span></td>
+      <td style="display: flex; gap: 6px; flex-wrap: wrap;">
+        <a href="tel:${c.mobile}" class="btn btn-sm">📞 Call</a>
+        <a href="https://wa.me/91${c.mobile}" target="_blank" class="btn btn-sm btn-wa">💬 WA</a>
         <button class="btn view-cust-btn" data-id="${c.id}" style="padding: 4px 8px; font-size: 12px;">Profile</button>
       </td>
     </tr>
@@ -116,10 +116,10 @@ function bindCustomerActions() {
 
 function openCustomerModal() {
   const modal = document.createElement("div");
-  modal.style.cssText = "position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 16px;";
+  modal.className = "modal-overlay";
   
   modal.innerHTML = `
-    <div class="card glass" style="max-width: 500px; width: 100%; padding: 24px;">
+    <div class="modal-card" style="max-width: 500px; width: 100%; ">
       <h3 style="margin-bottom: 16px;">Add New Customer</h3>
       <form id="cust-form" style="display: flex; flex-direction: column; gap: 14px;">
         <div>
@@ -173,11 +173,11 @@ function openCustomerModal() {
 
 function openCustomerProfileModal(c) {
   const modal = document.createElement("div");
-  modal.style.cssText = "position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 16px;";
+  modal.className = "modal-overlay";
   
   modal.innerHTML = `
-    <div class="card glass" style="max-width: 550px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 24px;">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+    <div class="modal-card" style="max-width: 550px; width: 100%; max-height: 90vh; overflow-y: auto; ">
+      <div class="page-header">
         <h3 style="color: var(--accent-ink);">${c.name}</h3>
         <span class="badge badge-success">Active Customer</span>
       </div>

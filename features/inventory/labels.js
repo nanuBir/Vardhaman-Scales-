@@ -7,10 +7,10 @@ export function openLabelPrintModal(product) {
   const shopName = state.shopSettings?.shopName || "Vardhaman Scales";
 
   const modal = document.createElement("div");
-  modal.style.cssText = "position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 16px;";
+  modal.className = "modal-overlay";
   
   modal.innerHTML = `
-    <div class="card glass" style="max-width: 480px; width: 100%; padding: 24px; text-align: center;">
+    <div class="modal-card" style="max-width: 480px; width: 100%; text-align: center;">
       <h3 style="margin-bottom: 12px;">Print Product Label (50×25 mm)</h3>
       <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;">${product.name} (${product.sku})</p>
 

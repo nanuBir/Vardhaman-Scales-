@@ -1,6 +1,6 @@
 /* ============================================================
-   Components — buttons, cards, tiles, badges, forms,
-   chips, progress bars and switches.
+   Components — buttons, cards, page headers, data tables,
+   badges, forms, chips, modals, toasts and switches.
    All colors come from styles/tokens.css.
    ============================================================ */
 
@@ -9,50 +9,84 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  min-height: 44px;                     /* accessible touch target */
-  padding: 10px 18px;
+  gap: 6px;
+  min-height: 36px;
+  padding: 7px 14px;
   border-radius: var(--radius-sm);
-  font-weight: 500;
-  transition: transform var(--transition), box-shadow var(--transition),
-              background-color var(--transition), border-color var(--transition),
-              color var(--transition), filter var(--transition);
+  font-size: 13px;
+  font-weight: 550;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  transition: background-color var(--transition), border-color var(--transition),
+              color var(--transition), box-shadow var(--transition),
+              filter var(--transition), transform 120ms var(--ease);
   background-color: var(--surface-2);
   color: var(--text);
   border: 1px solid var(--border);
 }
 
+.btn svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.9;
+}
+
 .btn:hover {
-  transform: translateY(-1px);
   border-color: var(--border-strong);
+  background-color: color-mix(in srgb, var(--surface-2) 72%, var(--surface-solid));
 }
 
 .btn:active {
-  transform: scale(0.97);
+  transform: scale(0.985);
 }
 
 .btn:disabled {
-  opacity: 0.55;
+  opacity: 0.5;
   cursor: not-allowed;
   transform: none;
   filter: none;
 }
 
-/* Primary: burgundy gradient + accent glow. Hover brightens & lifts. */
+.btn-sm {
+  min-height: 30px;
+  padding: 4px 9px;
+  font-size: 12px;
+  border-radius: var(--radius-sm);
+}
+
+.btn-sm svg {
+  width: 14px;
+  height: 14px;
+}
+
+.btn-icon {
+  width: 36px;
+  min-width: 36px;
+  padding: 0;
+}
+
+.btn-icon.btn-sm {
+  width: 30px;
+  min-width: 30px;
+}
+
+/* Primary: burgundy gradient + soft accent glow. */
 .btn-primary {
   background: var(--btn-primary-bg);
   color: var(--btn-primary-color);
-  border: none;
+  border-color: transparent;
   box-shadow: var(--btn-primary-shadow);
 }
 
 .btn-primary:hover {
+  background: var(--btn-primary-bg);
+  border-color: transparent;
   filter: brightness(var(--btn-hover-brightness));
   box-shadow: var(--btn-primary-shadow-hover);
 }
 
 .btn-primary:active {
-  transform: scale(0.97);
+  transform: scale(0.985);
   filter: brightness(0.98);
 }
 
@@ -69,10 +103,6 @@
   box-shadow: 0 0 0 3px var(--danger-ring);
 }
 
-.btn-danger:active {
-  transform: scale(0.97);
-}
-
 .btn-ghost {
   background: transparent;
   border-color: transparent;
@@ -82,17 +112,31 @@
 .btn-ghost:hover {
   background: var(--accent-soft);
   color: var(--accent-ink);
+  border-color: transparent;
+}
+
+/* WhatsApp brand action (call / share shortcuts) */
+.btn-wa {
+  background: var(--wa);
+  color: #FFFFFF;
+  border-color: transparent;
+}
+
+.btn-wa:hover {
+  background: color-mix(in srgb, var(--wa) 88%, #000);
+  border-color: transparent;
 }
 
 /* ---------------- Surfaces ---------------- */
 .card {
   background-color: var(--surface);
-  -webkit-backdrop-filter: blur(12px) saturate(140%);
-  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
   border: 1px solid var(--glass-border);
   border-radius: var(--radius);
-  padding: 20px;
+  padding: var(--space-4);
   box-shadow: var(--glass-rim), var(--glass-glow);
+  min-width: 0;
 }
 
 .section-card {
@@ -101,33 +145,140 @@
   backdrop-filter: blur(16px) saturate(150%);
   border: 1px solid var(--glass-border);
   border-radius: var(--radius);
-  padding: 16px;
-  margin-bottom: 16px;
+  padding: var(--space-4);
+  margin-bottom: var(--space-3);
   box-shadow: var(--glass-rim), var(--glass-glow);
+  min-width: 0;
+}
+
+/* ---------------- Page shell ---------------- */
+.page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-5);
+}
+
+.page-header h1,
+.page-header h2 {
+  font-size: var(--font-page-title);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.page-header p,
+.page-subtitle {
+  color: var(--text-muted);
+  font-size: var(--font-small);
+  margin-top: 2px;
+}
+
+.page-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+/* Section heading used inside cards and chart sections */
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.section-head h3,
+.section-title {
+  font-size: var(--font-section-title);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+/* Filter / search toolbar row */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+/* Compact stat grid used across feature pages */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.stat-card {
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-rim), var(--glass-glow);
+  min-width: 0;
+}
+
+.stat-card__label {
+  font-size: var(--font-tiny);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.stat-card__value {
+  font-size: var(--font-stat);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-top: 2px;
+}
+
+.stat-card__sub {
+  font-size: var(--font-small);
+  color: var(--text-muted);
 }
 
 /* ---------------- Icon tile ---------------- */
 .icon-box {
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-sm);
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
   background-color: var(--accent-soft);
   display: flex;
   align-items: center;
   justify-content: center;
   color: var(--accent-ink);
   box-shadow: inset 0 1px 0 var(--accent-rim);
+  flex: 0 0 auto;
+}
+
+.icon-box svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.9;
 }
 
 /* ---------------- Badges ---------------- */
 .badge {
   display: inline-flex;
   align-items: center;
-  padding: 4px 10px;
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 1.4;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-size: var(--font-tiny);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.5;
+  white-space: nowrap;
 }
 
 .badge-accent  { background: var(--accent-soft);  color: var(--accent-ink); }
@@ -139,20 +290,27 @@
 /* ---------------- Forms ---------------- */
 input, select, textarea {
   width: 100%;
-  min-height: 44px;
-  padding: 10px 14px;
+  min-height: 36px;
+  padding: 7px 11px;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--glass-border);
-  background-color: var(--surface);
+  border: 1px solid var(--border);
+  background-color: var(--surface-solid);
   color: var(--text);
+  font-size: 13px;
   outline: none;
   transition: border-color var(--transition), box-shadow var(--transition),
               background-color var(--transition);
 }
 
+textarea {
+  min-height: 84px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
 input::placeholder, textarea::placeholder {
-  color: var(--text-muted);
-  opacity: 0.85;
+  color: var(--text-subtle);
+  opacity: 0.9;
 }
 
 input:focus, select:focus, textarea:focus {
@@ -160,19 +318,43 @@ input:focus, select:focus, textarea:focus {
   box-shadow: 0 0 0 3px var(--focus-ring);
 }
 
+label {
+  font-size: var(--font-small);
+  font-weight: 550;
+  color: var(--text-muted);
+}
+
+/* Two-column form grid */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-3);
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.form-field--full {
+  grid-column: 1 / -1;
+}
+
 /* ---------------- Chips / filter pills ---------------- */
 .chip {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  min-height: 36px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  border: 1px solid var(--glass-border);
+  gap: 5px;
+  min-height: 30px;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
   background: var(--surface-2);
   color: var(--text-muted);
-  font-size: 13px;
-  font-weight: 500;
+  font-size: var(--font-small);
+  font-weight: 550;
   cursor: pointer;
   transition: background-color var(--transition), color var(--transition),
               border-color var(--transition);
@@ -186,15 +368,15 @@ input:focus, select:focus, textarea:focus {
 .chip.active,
 .chip[aria-pressed="true"] {
   background: var(--accent-soft);
-  border-color: var(--accent-glow);
+  border-color: var(--accent-rim);
   color: var(--accent-ink);
 }
 
 /* ---------------- Progress bar ---------------- */
 .progress {
   width: 100%;
-  height: 8px;
-  border-radius: 999px;
+  height: 6px;
+  border-radius: var(--radius-pill);
   background: var(--accent-soft);
   overflow: hidden;
 }
@@ -206,7 +388,7 @@ input:focus, select:focus, textarea:focus {
   border-radius: inherit;
   background: linear-gradient(90deg, var(--accent-soft), var(--accent));
   box-shadow: 0 0 10px var(--accent-glow);
-  transition: width var(--transition);
+  transition: width var(--transition-slow);
 }
 
 /* ---------------- Switch (toggle) ---------------- */
@@ -214,12 +396,12 @@ input:focus, select:focus, textarea:focus {
   position: relative;
   display: inline-flex;
   align-items: center;
-  width: 46px;
-  height: 26px;
+  width: 42px;
+  height: 24px;
   flex: 0 0 auto;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--switch-off);
-  border: 1px solid var(--glass-border);
+  border: 1px solid var(--border);
   transition: background-color var(--transition), box-shadow var(--transition);
   cursor: pointer;
 }
@@ -229,11 +411,11 @@ input:focus, select:focus, textarea:focus {
   position: absolute;
   top: 2px;
   left: 2px;
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
   background: var(--switch-knob);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
   transition: transform var(--transition);
 }
 
@@ -242,6 +424,7 @@ input:focus, select:focus, textarea:focus {
   opacity: 0;
   width: 100%;
   height: 100%;
+  min-height: 0;
   margin: 0;
   cursor: pointer;
 }
@@ -249,10 +432,192 @@ input:focus, select:focus, textarea:focus {
 .switch:has(input:checked),
 .switch[aria-checked="true"] {
   background: var(--accent);
-  box-shadow: 0 0 12px var(--accent-glow);
+  box-shadow: 0 0 10px var(--accent-glow);
 }
 
 .switch:has(input:checked)::after,
 .switch[aria-checked="true"]::after {
-  transform: translateX(20px);
+  transform: translateX(18px);
+}
+
+/* ---------------- Data tables ---------------- */
+.content-body table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+}
+
+.content-body thead th {
+  padding: 9px 12px;
+  font-size: var(--font-tiny);
+  font-weight: 650;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+}
+
+.content-body tbody td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.content-body tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.content-body tbody tr {
+  transition: background-color var(--transition);
+}
+
+.content-body tbody tr:hover {
+  background: var(--surface-hover);
+}
+
+.content-body tbody tr:hover td {
+  border-color: transparent;
+}
+
+/* Empty / message rows that span the whole table */
+.content-body tbody td[colspan] {
+  padding: 28px 12px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: var(--font-small);
+  border-bottom: none;
+}
+
+/* Horizontal scroll wrapper for dense tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ---------------- Modal / dialog ---------------- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(18, 8, 10, 0.42);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  animation: overlay-in 180ms var(--ease-out);
+}
+
+.modal-overlay.modal-overlay--scroll {
+  overflow-y: auto;
+  align-items: flex-start;
+  padding-top: 32px;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 520px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--bg-elevated);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-rim), var(--shadow-lift);
+  animation: modal-in 220ms var(--ease-out);
+}
+
+.modal-card > h3,
+.modal-card .page-header h3 {
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+
+@keyframes overlay-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes modal-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.985); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Tables inside dialogs (sale items, invoice previews) */
+.modal-card table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.modal-card th,
+.modal-card td {
+  padding: 7px 8px;
+  text-align: left;
+}
+
+.modal-card th {
+  font-size: var(--font-tiny);
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.modal-card td[colspan] {
+  padding: 18px 8px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+/* ---------------- Toasts ---------------- */
+#toast-container {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 12000;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  #toast-container {
+    left: 16px;
+    right: 16px;
+    bottom: calc(var(--bottom-nav-h) + 26px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* ---------------- Empty state ---------------- */
+.empty-state {
+  padding: 32px 16px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.empty-state svg {
+  width: 26px;
+  height: 26px;
+  margin-bottom: 8px;
+  opacity: 0.6;
+}
+
+.empty-state strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.empty-state span {
+  font-size: var(--font-small);
 }

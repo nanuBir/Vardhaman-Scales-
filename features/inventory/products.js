@@ -89,9 +89,9 @@ export function renderProductsView(containerEl, filterMode = "all") {
   }
 
   containerEl.innerHTML = `
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
+    <div class="page-header">
       <div>
-        <h2 style="font-size: 20px; font-weight: 600;">Inventory Products</h2>
+        <h2>Inventory Products</h2>
         <p style="color: var(--text-muted); font-size: 13px;">Manage items, pricing, stock levels & barcodes</p>
       </div>
       ${state.role !== 'engineer' ? `
@@ -118,13 +118,13 @@ export function renderProductsView(containerEl, filterMode = "all") {
         <table style="width: 100%; border-collapse: collapse; text-align: left;">
           <thead>
             <tr style="border-bottom: 1px solid var(--border); color: var(--text-muted); font-size: 13px;">
-              <th style="padding: 12px;">Product / SKU</th>
-              <th style="padding: 12px;">Category</th>
-              ${!hideCost ? `<th style="padding: 12px;">Purchase (₹)</th>` : ``}
-              <th style="padding: 12px;">Selling (₹)</th>
-              <th style="padding: 12px;">Stock Qty</th>
-              <th style="padding: 12px;">Status</th>
-              <th style="padding: 12px;">Actions</th>
+              <th>Product / SKU</th>
+              <th>Category</th>
+              ${!hideCost ? `<th>Purchase (₹)</th>` : ``}
+              <th>Selling (₹)</th>
+              <th>Stock Qty</th>
+              <th>Status</th>
+              <th>Actions</th>
             </tr>
           </thead>
           <tbody id="products-tbody">
@@ -160,7 +160,7 @@ export function renderProductsView(containerEl, filterMode = "all") {
 
 function renderProductRows(products, hideCost) {
   if (products.length === 0) {
-    return `<tr><td colspan="7" style="padding: 24px; text-align: center; color: var(--text-muted);">No products found.</td></tr>`;
+    return `<tr><td colspan="7" style="padding: 18px; text-align: center; color: var(--text-muted);">No products found.</td></tr>`;
   }
 
   return products.map(p => {
@@ -176,16 +176,16 @@ function renderProductRows(products, hideCost) {
 
     return `
       <tr style="border-bottom: 1px solid var(--border);">
-        <td style="padding: 12px;">
+        <td>
           <strong style="color: var(--text);">${p.name}</strong><br>
           <span style="font-size: 11px; color: var(--text-muted);">SKU: ${p.sku} | Barcode: ${p.barcode}</span>
         </td>
-        <td style="padding: 12px;">${p.category || "General"}</td>
-        ${!hideCost ? `<td style="padding: 12px;">${formatCurrency(p.purchasePrice)}</td>` : ``}
-        <td style="padding: 12px; font-weight: 600;">${formatCurrency(p.sellingPrice)}</td>
-        <td style="padding: 12px;"><strong>${p.stockQty}</strong> ${p.unit || 'pcs'}</td>
-        <td style="padding: 12px;"><span class="badge ${badgeClass}">${statusText}</span></td>
-        <td style="padding: 12px; display: flex; gap: 6px; flex-wrap: wrap;">
+        <td>${p.category || "General"}</td>
+        ${!hideCost ? `<td>${formatCurrency(p.purchasePrice)}</td>` : ``}
+        <td style="font-weight: 600;">${formatCurrency(p.sellingPrice)}</td>
+        <td><strong>${p.stockQty}</strong> ${p.unit || 'pcs'}</td>
+        <td><span class="badge ${badgeClass}">${statusText}</span></td>
+        <td style="display: flex; gap: 6px; flex-wrap: wrap;">
           <button class="btn print-prod-label" data-id="${p.id}" style="padding: 4px 8px; font-size: 12px;">Label</button>
           <button class="btn edit-prod-btn" data-id="${p.id}" style="padding: 4px 8px; font-size: 12px;">Edit</button>
         </td>
@@ -212,10 +212,10 @@ function bindProductActions() {
 function openProductModal(product = null) {
   const isEdit = !!product;
   const modal = document.createElement("div");
-  modal.style.cssText = "position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 16px;";
+  modal.className = "modal-overlay";
   
   modal.innerHTML = `
-    <div class="card glass" style="max-width: 600px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 24px;">
+    <div class="modal-card" style="max-width: 600px; width: 100%; max-height: 90vh; overflow-y: auto; ">
       <h3 style="margin-bottom: 16px;">${isEdit ? 'Edit Product' : 'Add New Product'}</h3>
       <form id="product-form" style="display: flex; flex-direction: column; gap: 14px;">
         <div style="display: flex; gap: 12px;">

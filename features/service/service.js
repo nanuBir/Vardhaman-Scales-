@@ -47,7 +47,7 @@ export function updateTicket(id, updates) {
 
 export function renderServiceView(containerEl) {
   containerEl.innerHTML = `
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <div class="page-header">
       <h2>Service Center Tickets</h2>
       <button class="btn btn-primary" id="new-ticket-btn">+ New Service Ticket</button>
     </div>
@@ -68,13 +68,13 @@ export function renderServiceView(containerEl) {
         <table style="width: 100%; border-collapse: collapse; text-align: left;">
           <thead>
             <tr style="border-bottom: 1px solid var(--border); color: var(--text-muted); font-size: 13px;">
-              <th style="padding: 12px;">Service #</th>
-              <th style="padding: 12px;">Customer</th>
-              <th style="padding: 12px;">Device / Model</th>
-              <th style="padding: 12px;">Problem</th>
-              <th style="padding: 12px;">Estimate</th>
-              <th style="padding: 12px;">Status</th>
-              <th style="padding: 12px;">Actions</th>
+              <th>Service #</th>
+              <th>Customer</th>
+              <th>Device / Model</th>
+              <th>Problem</th>
+              <th>Estimate</th>
+              <th>Status</th>
+              <th>Actions</th>
             </tr>
           </thead>
           <tbody id="tickets-tbody">
@@ -95,17 +95,17 @@ export function renderServiceView(containerEl) {
 
 function renderTicketsRows(tickets) {
   if (tickets.length === 0) {
-    return `<tr><td colspan="7" style="padding: 24px; text-align: center; color: var(--text-muted);">No service tickets found.</td></tr>`;
+    return `<tr><td colspan="7" style="padding: 18px; text-align: center; color: var(--text-muted);">No service tickets found.</td></tr>`;
   }
   return tickets.map(t => `
     <tr style="border-bottom: 1px solid var(--border);">
-      <td style="padding: 12px; font-weight: 600; color: var(--accent-ink);">${t.serviceNo}</td>
-      <td style="padding: 12px;">${t.customerName}<br><span style="font-size: 12px; color: var(--text-muted);">${t.mobile}</span></td>
-      <td style="padding: 12px;">${t.model}</td>
-      <td style="padding: 12px;">${t.problem}</td>
-      <td style="padding: 12px;">${formatCurrency(t.estimateAmount)}</td>
-      <td style="padding: 12px;"><span class="badge badge-${t.status === 'Ready' ? 'success' : t.status === 'In Repair' ? 'warning' : 'danger'}">${t.status}</span></td>
-      <td style="padding: 12px;">
+      <td style="font-weight: 600; color: var(--accent-ink);">${t.serviceNo}</td>
+      <td>${t.customerName}<br><span style="font-size: 12px; color: var(--text-muted);">${t.mobile}</span></td>
+      <td>${t.model}</td>
+      <td>${t.problem}</td>
+      <td>${formatCurrency(t.estimateAmount)}</td>
+      <td><span class="badge badge-${t.status === 'Ready' ? 'success' : t.status === 'In Repair' ? 'warning' : 'danger'}">${t.status}</span></td>
+      <td>
         <button class="btn print-label-btn" data-id="${t.id}" style="padding: 4px 8px; font-size: 12px; margin-right: 4px;">Print Label</button>
         <button class="btn view-ticket-btn" data-id="${t.id}" style="padding: 4px 8px; font-size: 12px;">View</button>
       </td>
@@ -145,9 +145,9 @@ function bindTableActions() {
 
 function openNewTicketModal() {
   const modal = document.createElement("div");
-  modal.style.cssText = "position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 16px; overflow-y: auto;";
+  modal.className = "modal-overlay modal-overlay--scroll";
   modal.innerHTML = `
-    <div class="card glass" style="max-width: 600px; width: 100%; max-height: 90vh; overflow-y: auto;">
+    <div class="modal-card" style="max-width: 600px; width: 100%; max-height: 90vh; overflow-y: auto;">
       <h3>Create Service Ticket</h3>
       <form id="new-ticket-form" style="display: flex; flex-direction: column; gap: 14px; margin-top: 16px;">
         <div style="display: flex; gap: 12px;">
@@ -231,10 +231,10 @@ function openNewTicketModal() {
 
 function openTicketDetailModal(ticket) {
   const modal = document.createElement("div");
-  modal.style.cssText = "position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 16px;";
+  modal.className = "modal-overlay";
   modal.innerHTML = `
-    <div class="card glass" style="max-width: 550px; width: 100%; max-height: 90vh; overflow-y: auto;">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+    <div class="modal-card" style="max-width: 550px; width: 100%; max-height: 90vh; overflow-y: auto;">
+      <div class="page-header">
         <h3>Ticket ${ticket.serviceNo}</h3>
         <span class="badge badge-warning">${ticket.status}</span>
       </div>

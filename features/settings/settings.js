@@ -57,11 +57,11 @@ export function renderSettingsView(containerEl) {
 
   containerEl.innerHTML = `
     <div style="margin-bottom: 20px;">
-      <h2 style="font-size: 22px; font-weight: 600;">Shop Settings & Configuration</h2>
+      <h2>Shop Settings & Configuration</h2>
       <p style="color: var(--text-muted); font-size: 13px;">Manage shop profile, thermal printer calibration, tax, and backups</p>
     </div>
 
-    <div class="card glass" style="max-width: 700px; padding: 28px; margin-bottom: 24px;">
+    <div class="modal-card" style="max-width: 700px; padding: 28px; margin-bottom: 20px;">
       <h3 style="margin-bottom: 16px;">Shop Profile</h3>
       <form id="settings-form" style="display: flex; flex-direction: column; gap: 16px;">
         <div style="display: flex; gap: 16px; flex-wrap: wrap;">
@@ -97,7 +97,7 @@ export function renderSettingsView(containerEl) {
       </form>
     </div>
 
-    <div class="card glass" style="max-width: 700px; padding: 24px; margin-bottom: 24px;">
+    <div class="section-card" style="max-width: 700px;">
       <div class="demo-head">
         <div>
           <h3>Demo data</h3>

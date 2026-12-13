@@ -11,9 +11,9 @@ export function renderReturnsView(containerEl) {
   const sales = getSales();
 
   containerEl.innerHTML = `
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
+    <div class="page-header">
       <div>
-        <h2 style="font-size: 20px; font-weight: 600;">Returns & Credit Notes</h2>
+        <h2>Returns & Credit Notes</h2>
         <p style="color: var(--text-muted); font-size: 13px;">Manage sale returns, purchase returns to suppliers, and RTO parcels</p>
       </div>
       <button class="btn btn-primary" id="new-sale-return-btn">+ Process Sale Return</button>
@@ -24,15 +24,15 @@ export function renderReturnsView(containerEl) {
         <table style="width: 100%; border-collapse: collapse; text-align: left;">
           <thead>
             <tr style="border-bottom: 1px solid var(--border); color: var(--text-muted); font-size: 13px;">
-              <th style="padding: 12px;">Return ID</th>
-              <th style="padding: 12px;">Type</th>
-              <th style="padding: 12px;">Reference / Invoice</th>
-              <th style="padding: 12px;">Reason</th>
-              <th style="padding: 12px;">Date</th>
+              <th>Return ID</th>
+              <th>Type</th>
+              <th>Reference / Invoice</th>
+              <th>Reason</th>
+              <th>Date</th>
             </tr>
           </thead>
           <tbody id="returns-tbody">
-            ${mockReturns.length === 0 ? '<tr><td colspan="5" style="padding: 24px; text-align: center; color: var(--text-muted);">No returns recorded yet.</td></tr>' : ''}
+            ${mockReturns.length === 0 ? '<tr><td colspan="5" style="padding: 18px; text-align: center; color: var(--text-muted);">No returns recorded yet.</td></tr>' : ''}
           </tbody>
         </table>
       </div>

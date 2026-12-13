@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="./styles/layout.css">
   <link rel="stylesheet" href="./styles/components.css">
   <link rel="stylesheet" href="./styles/charts.css">
+  <link rel="stylesheet" href="./features/dashboard/dashboard.css">
   <link rel="stylesheet" href="./styles/glass.css">
   <link rel="stylesheet" href="./styles/print.css">
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -29,8 +30,14 @@
     <!-- Desktop Sidebar -->
     <aside class="sidebar glass" id="sidebar">
       <div class="sidebar-header">
-        <h2 style="font-size: 18px; font-weight: 600; color: var(--accent-ink);">Vardhaman Scales</h2>
-        <button id="sidebar-close" class="btn mobile-only" title="Close Drawer">✕</button>
+        <div class="sidebar-brand">
+          <span class="sidebar-brand__mark" aria-hidden="true">VS</span>
+          <div>
+            <h2>Vardhaman Scales</h2>
+            <small>Shop &amp; Service</small>
+          </div>
+        </div>
+        <button id="sidebar-close" class="mobile-only" title="Close drawer">✕</button>
       </div>
       <nav class="sidebar-nav">
         <a href="#/" class="nav-item"><i data-lucide="layout-dashboard"></i> Dashboard</a>
@@ -49,7 +56,7 @@
       </nav>
       <div class="sidebar-footer">
         <span id="user-role-badge" class="badge badge-success">Owner</span>
-        <button id="theme-toggle" class="btn" title="Toggle Theme" style="padding: 8px;">
+        <button id="theme-toggle" class="btn btn-icon btn-ghost" title="Toggle theme" aria-label="Toggle theme">
           <i data-lucide="moon"></i>
         </button>
       </div>
@@ -62,19 +69,20 @@
     <main class="main-content">
       <!-- Mobile Top Header -->
       <header class="mobile-header glass">
-        <button id="hamburger-btn" class="btn" style="padding: 4px;"><i data-lucide="menu"></i></button>
-        <h1 style="font-size: 16px; font-weight: 600; color: var(--accent-ink);">Vardhaman Scales</h1>
-        <button id="mobile-theme-toggle" class="btn" style="padding: 4px;"><i data-lucide="sun"></i></button>
+        <button id="hamburger-btn" class="btn btn-icon btn-ghost" aria-label="Open menu"><i data-lucide="menu"></i></button>
+        <h1>Vardhaman Scales</h1>
+        <button id="mobile-theme-toggle" class="btn btn-icon btn-ghost" aria-label="Toggle theme"><i data-lucide="sun"></i></button>
       </header>
 
       <!-- Desktop Top Header -->
       <header class="top-header glass">
-        <div style="display: flex; align-items: center; gap: 12px;">
-          <input type="text" placeholder="Global search (customers, services, IMEI, invoices) [ / ]" style="width: 320px; font-size: 13px;">
+        <div class="top-header__search">
+          <i data-lucide="search"></i>
+          <input type="text" id="global-search" placeholder="Search services, invoices, customers… ( / )" aria-label="Global search">
         </div>
-        <div style="display: flex; align-items: center; gap: 16px;">
+        <div class="top-header__right">
           <span id="online-status" class="badge badge-success">Online</span>
-          <span id="current-user-display" style="font-weight: 500; font-size: 14px;">Admin</span>
+          <span id="current-user-display" class="top-header__user">Admin</span>
         </div>
       </header>
 
@@ -156,6 +164,33 @@
         closeDrawer();
       }
     });
+
+    // Global search: Enter jumps to the unified History timeline
+    // prefilled with the query; "/" focuses the box from anywhere.
+    const globalSearch = document.getElementById("global-search");
+    if (globalSearch) {
+      const runSearch = () => {
+        const q = globalSearch.value.trim();
+        if (!q) return;
+        sessionStorage.setItem("sb_search_q", q);
+        const wasOnHistory = window.location.hash === "#/history";
+        globalSearch.blur();
+        window.location.hash = "#/history";
+        if (wasOnHistory) {
+          window.dispatchEvent(new Event("shopdesk:search-jump"));
+        }
+      };
+      globalSearch.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") runSearch();
+      });
+      document.addEventListener("keydown", (e) => {
+        const tag = document.activeElement?.tagName || "";
+        if (e.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(tag)) {
+          e.preventDefault();
+          globalSearch.focus();
+        }
+      });
+    }
 
     // Unregister service workers and clear caches to prevent stale shell issues
     if ("serviceWorker" in navigator) {

@@ -33,9 +33,9 @@ export function renderSalesView(containerEl) {
   const state = store.getState();
 
   containerEl.innerHTML = `
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
+    <div class="page-header">
       <div>
-        <h2 style="font-size: 20px; font-weight: 600;">Sales & Billing</h2>
+        <h2>Sales & Billing</h2>
         <p style="color: var(--text-muted); font-size: 13px;">Create retail sales, process payments & print invoices</p>
       </div>
       <button class="btn btn-primary" id="new-sale-btn">+ New Sale / Billing</button>
@@ -50,13 +50,13 @@ export function renderSalesView(containerEl) {
         <table style="width: 100%; border-collapse: collapse; text-align: left;">
           <thead>
             <tr style="border-bottom: 1px solid var(--border); color: var(--text-muted); font-size: 13px;">
-              <th style="padding: 12px;">Invoice #</th>
-              <th style="padding: 12px;">Date</th>
-              <th style="padding: 12px;">Customer</th>
-              <th style="padding: 12px;">Total (₹)</th>
-              <th style="padding: 12px;">Mode</th>
-              <th style="padding: 12px;">Status</th>
-              <th style="padding: 12px;">Actions</th>
+              <th>Invoice #</th>
+              <th>Date</th>
+              <th>Customer</th>
+              <th>Total (₹)</th>
+              <th>Mode</th>
+              <th>Status</th>
+              <th>Actions</th>
             </tr>
           </thead>
           <tbody id="sales-tbody">
@@ -80,17 +80,17 @@ export function renderSalesView(containerEl) {
 
 function renderSalesRows(sales) {
   if (sales.length === 0) {
-    return `<tr><td colspan="7" style="padding: 24px; text-align: center; color: var(--text-muted);">No sales invoices found.</td></tr>`;
+    return `<tr><td colspan="7" style="padding: 18px; text-align: center; color: var(--text-muted);">No sales invoices found.</td></tr>`;
   }
   return sales.map(s => `
     <tr style="border-bottom: 1px solid var(--border);">
-      <td style="padding: 12px; font-weight: 600; color: var(--accent-ink);">${s.invoiceNo}</td>
-      <td style="padding: 12px; font-size: 12px; color: var(--text-muted);">${new Date(s.createdAt).toLocaleDateString()}</td>
-      <td style="padding: 12px;">${s.customerName}<br><span style="font-size: 11px; color: var(--text-muted);">${s.mobile}</span></td>
-      <td style="padding: 12px; font-weight: 600;">${formatCurrency(s.total)}</td>
-      <td style="padding: 12px;"><span class="badge badge-success">${s.paymentMode}</span></td>
-      <td style="padding: 12px;"><span class="badge ${s.status === 'Void' ? 'badge-danger' : 'badge-success'}">${s.status}</span></td>
-      <td style="padding: 12px; display: flex; gap: 6px;">
+      <td style="font-weight: 600; color: var(--accent-ink);">${s.invoiceNo}</td>
+      <td style="font-size: 12px; color: var(--text-muted);">${new Date(s.createdAt).toLocaleDateString()}</td>
+      <td>${s.customerName}<br><span style="font-size: 11px; color: var(--text-muted);">${s.mobile}</span></td>
+      <td style="font-weight: 600;">${formatCurrency(s.total)}</td>
+      <td><span class="badge badge-success">${s.paymentMode}</span></td>
+      <td><span class="badge ${s.status === 'Void' ? 'badge-danger' : 'badge-success'}">${s.status}</span></td>
+      <td style="display: flex; gap: 6px;">
         <button class="btn print-inv-btn" data-id="${s.id}" style="padding: 4px 8px; font-size: 12px;">Print</button>
         <button class="btn view-inv-btn" data-id="${s.id}" style="padding: 4px 8px; font-size: 12px;">View</button>
       </td>
@@ -119,7 +119,7 @@ function openNewSaleModal() {
   let saleItems = [];
 
   const modal = document.createElement("div");
-  modal.style.cssText = "position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 16px; overflow-y: auto;";
+  modal.className = "modal-overlay modal-overlay--scroll";
 
   function renderModal() {
     const subtotal = saleItems.reduce((sum, i) => sum + (i.price * i.qty), 0);
@@ -127,7 +127,7 @@ function openNewSaleModal() {
     const total = Math.max(0, subtotal - discount);
 
     modal.innerHTML = `
-      <div class="card glass" style="max-width: 650px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 24px;">
+      <div class="modal-card" style="max-width: 650px; width: 100%; max-height: 90vh; overflow-y: auto; ">
         <h3 style="margin-bottom: 16px;">New Sale / POS Billing</h3>
         <form id="sale-form" style="display: flex; flex-direction: column; gap: 14px;">
           <div style="display: flex; gap: 12px; flex-wrap: wrap;">
@@ -161,26 +161,26 @@ function openNewSaleModal() {
                 <table style="width: 100%; border-collapse: collapse; font-size: 12px;">
                   <thead>
                     <tr style="border-bottom: 1px solid var(--border); color: var(--text-muted);">
-                      <th style="padding: 6px;">Product</th>
-                      <th style="padding: 6px;">Qty</th>
-                      <th style="padding: 6px;">Price (₹)</th>
-                      <th style="padding: 6px;">Total</th>
-                      <th style="padding: 6px;"></th>
+                      <th>Product</th>
+                      <th>Qty</th>
+                      <th>Price (₹)</th>
+                      <th>Total</th>
+                      <th></th>
                     </tr>
                   </thead>
                   <tbody id="sale-items-tbody">
                     ${saleItems.length === 0 ? '<tr><td colspan="5" style="padding: 12px; text-align: center; color: var(--text-muted);">No items added yet.</td></tr>' :
                       saleItems.map((item, idx) => `
                         <tr>
-                          <td style="padding: 6px;">
+                          <td>
                             <select class="sale-item-select" data-idx="${idx}" style="font-size: 12px; width: 100%;">
                               ${products.map(p => `<option value="${p.id}" ${p.id === item.productId ? 'selected' : ''}>${p.name} (Stock: ${p.stockQty})</option>`).join("")}
                             </select>
                           </td>
-                          <td style="padding: 6px;"><input type="number" class="sale-item-qty" data-idx="${idx}" value="${item.qty}" min="1" style="width: 60px; font-size: 12px;"></td>
-                          <td style="padding: 6px;"><input type="number" class="sale-item-price" data-idx="${idx}" value="${item.price}" style="width: 80px; font-size: 12px;"></td>
-                          <td style="padding: 6px; font-weight: 600;">${formatCurrency(item.price * item.qty)}</td>
-                          <td style="padding: 6px;"><button type="button" class="btn remove-sale-item" data-idx="${idx}" style="padding: 2px 5px; font-size: 10px;">✕</button></td>
+                          <td><input type="number" class="sale-item-qty" data-idx="${idx}" value="${item.qty}" min="1" style="width: 60px; font-size: 12px;"></td>
+                          <td><input type="number" class="sale-item-price" data-idx="${idx}" value="${item.price}" style="width: 80px; font-size: 12px;"></td>
+                          <td style="font-weight: 600;">${formatCurrency(item.price * item.qty)}</td>
+                          <td><button type="button" class="btn remove-sale-item" data-idx="${idx}" style="padding: 2px 5px; font-size: 10px;">✕</button></td>
                         </tr>
                       `).join("")}
                   </tbody>

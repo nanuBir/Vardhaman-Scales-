@@ -27,3 +27,13 @@
 9. **Role-aware analytics**: financial charts (`daily-pnl`, `revenue-expense-profit`, `waterfall`, `abc-analysis`, product-profit Pareto) are `ownerOnly`; managers see revenue, sales, service and logistics analytics, and the Net P&L KPI is removed from their row.
 10. **Theme flips re-render charts**: `setTheme()` dispatches `shopdesk:theme-changed`; open Reports/Dashboard views rebuild charts because Chart.js bakes token colours at construction time.
 11. **Dashboard reuses report charts**: `features/dashboard/dashboard.js` pulls specific chart ids from the catalog instead of duplicating chart code, plus a “Needs attention” list (overdue services, late parcels, waiting orders).
+
+## Premium Polish — Calm Density & Liquid Glass Navigation
+
+1. **Zoom-out typography**: the whole app moved to a shared ramp (`--font-body: 14px`, page titles 18px, stats 19px, section titles 13px). Feature pages previously hardcoded 20–24px titles and 22–24px stat values inline; those now inherit `base.css` or use `--font-*` tokens, so every screen reads at the same scale.
+2. **4px spacing grid + 1320px canvas**: `--space-1…8`, `--sidebar-w: 236px`, `--header-h: 56px` and a capped content column replace the wide, oversized paddings. Desktop controls are 34–36px tall; mobile keeps 44px tap targets.
+3. **No hover zoom**: `scale()`/`translateY()` hover effects were removed from buttons, quick stats and action tiles; hover now changes tint, border, or shadow only. Press feedback stays at `scale(0.985)`.
+4. **PhonePe-style action dock**: the dashboard home leads with an 8-tile icon grid (service, sale, stock, parcel, orders, customers, reports, settings) in one compact glass card, instead of a large “Quick actions” card at the bottom. Tiles are permission-filtered per role and collapse to 4-up on phones.
+5. **Apple liquid-glass bottom nav**: the mobile nav is now a floating pill (`left/right: 12px`, 24px radius, 26px blur, rim + soft shadow, `env(safe-area-inset-bottom)`) with a soft accent capsule behind the active icon and a raised centre action. Content reserves bottom space so the nav never covers rows; the nav only exists on mobile.
+6. **One component set everywhere**: added `.page-header`, `.stat-grid`, `.toolbar`, `.modal-overlay`/`.modal-card`, `.form-grid`, `.table-wrap` and shared table/modal styles. Feature files were normalised to these classes, removing duplicated inline flex/padding/modal CSS.
+7. **Charts follow the same scale**: KPI/chart cards were tightened (12px padding, 19px KPI values, 11px section eyebrows) and their hover lift removed so analytics matches the rest of the app.

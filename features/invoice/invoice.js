@@ -7,10 +7,10 @@ export function openInvoicePrintModal(sale) {
   const shop = state.shopSettings || {};
 
   const modal = document.createElement("div");
-  modal.style.cssText = "position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 16px;";
+  modal.className = "modal-overlay";
   
   modal.innerHTML = `
-    <div class="card glass" style="max-width: 520px; width: 100%; padding: 24px; text-align: center;">
+    <div class="modal-card" style="max-width: 520px; width: 100%; text-align: center;">
       <h3 style="margin-bottom: 12px;">Invoice / Receipt (${sale.invoiceNo})</h3>
       
       <div style="background: #fff; color: #000; padding: 16px; border-radius: 4px; text-align: left; font-family: monospace; font-size: 12px; max-height: 350px; overflow-y: auto; margin-bottom: 16px;">
@@ -58,7 +58,7 @@ export function openInvoicePrintModal(sale) {
       <div style="display: flex; gap: 12px; justify-content: center;">
         <button class="btn" id="inv-cancel">Close</button>
         <button class="btn btn-primary" id="inv-print">Print Receipt</button>
-        <button class="btn" id="inv-wa" style="background: #25D366; color: #fff;">Share WhatsApp</button>
+        <button class="btn btn-wa" id="inv-wa">Share WhatsApp</button>
       </div>
     </div>
   `;

@@ -13,11 +13,11 @@ export function renderPaymentsView(containerEl) {
 
   containerEl.innerHTML = `
     <div style="margin-bottom: 20px;">
-      <h2 style="font-size: 20px; font-weight: 600;">Payments & Due Collections</h2>
+      <h2>Payments & Due Collections</h2>
       <p style="color: var(--text-muted); font-size: 13px;">Receive customer dues and make supplier payments</p>
     </div>
 
-    <div class="card glass" style="max-width: 600px; padding: 24px; margin-bottom: 24px;">
+    <div class="card" style="max-width: 600px; margin-bottom: 20px;">
       <h3 style="margin-bottom: 16px;">Record Payment Entry</h3>
       <form id="payment-form" style="display: flex; flex-direction: column; gap: 14px;">
         <div style="display: flex; gap: 12px;">

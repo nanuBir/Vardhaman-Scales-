@@ -12,29 +12,29 @@ export function renderInventoryView(containerEl) {
 
   containerEl.innerHTML = `
     <!-- Inventory Header & Summary Cards -->
-    <div style="margin-bottom: 24px;">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 12px;">
+    <div style="margin-bottom: 20px;">
+      <div class="page-header">
         <div>
-          <h2 style="font-size: 22px; font-weight: 600;">Inventory & Stock Management</h2>
+          <h2>Inventory & Stock Management</h2>
           <p style="color: var(--text-muted); font-size: 13px;">Manage stock levels, purchases, pricing & barcode labels</p>
         </div>
       </div>
 
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px;">
+      <div class="stat-grid">
         <div class="card" style="padding: 16px; text-align: center;">
-          <div style="font-size: 22px; font-weight: 700; color: var(--accent-ink);">${products.length}</div>
+          <div style="font-size: var(--font-stat); font-weight: 700; color: var(--accent-ink);">${products.length}</div>
           <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">Total Products</div>
         </div>
         <div class="card" style="padding: 16px; text-align: center;">
-          <div style="font-size: 22px; font-weight: 700; color: var(--success);">${totalItems} units</div>
+          <div style="font-size: var(--font-stat); font-weight: 700; color: var(--success);">${totalItems} units</div>
           <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">Total Stock Qty</div>
         </div>
-        <div class="card" style="padding: 16px; text-align: center;" id="card-low-stock" style="cursor:pointer;">
-          <div style="font-size: 22px; font-weight: 700; color: var(--warning);">${lowStockCount}</div>
+        <div class="card" style="padding: 16px; text-align: center; cursor: pointer;" id="card-low-stock">
+          <div style="font-size: var(--font-stat); font-weight: 700; color: var(--warning);">${lowStockCount}</div>
           <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">Low Stock Items</div>
         </div>
-        <div class="card" style="padding: 16px; text-align: center;" id="card-out-stock" style="cursor:pointer;">
-          <div style="font-size: 22px; font-weight: 700; color: var(--danger);">${outStockCount}</div>
+        <div class="card" style="padding: 16px; text-align: center; cursor: pointer;" id="card-out-stock">
+          <div style="font-size: var(--font-stat); font-weight: 700; color: var(--danger);">${outStockCount}</div>
           <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">Out of Stock</div>
         </div>
       </div>

@@ -30,9 +30,9 @@ export function getParcels() { return mockParcels; }
 
 export function renderParcelsView(containerEl) {
   containerEl.innerHTML = `
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
+    <div class="page-header">
       <div>
-        <h2 style="font-size: 20px; font-weight: 600;">Parcels & Dispatch</h2>
+        <h2>Parcels & Dispatch</h2>
         <p style="color: var(--text-muted); font-size: 13px;">Manage outbound shipments, logistics partners, and LR tracking</p>
       </div>
       <button class="btn btn-primary" id="new-parcel-btn">+ Book New Parcel</button>
@@ -55,12 +55,12 @@ export function renderParcelsView(containerEl) {
         <table style="width: 100%; border-collapse: collapse; text-align: left;">
           <thead>
             <tr style="border-bottom: 1px solid var(--border); color: var(--text-muted); font-size: 13px;">
-              <th style="padding: 12px;">LR / Tracking #</th>
-              <th style="padding: 12px;">Partner</th>
-              <th style="padding: 12px;">Customer / City</th>
-              <th style="padding: 12px;">Freight / COD</th>
-              <th style="padding: 12px;">Status</th>
-              <th style="padding: 12px;">Actions</th>
+              <th>LR / Tracking #</th>
+              <th>Partner</th>
+              <th>Customer / City</th>
+              <th>Freight / COD</th>
+              <th>Status</th>
+              <th>Actions</th>
             </tr>
           </thead>
           <tbody id="parcels-tbody">
@@ -94,16 +94,16 @@ function filterParcels() {
 
 function renderParcelRows(parcels) {
   if (parcels.length === 0) {
-    return `<tr><td colspan="6" style="padding: 24px; text-align: center; color: var(--text-muted);">No parcels found.</td></tr>`;
+    return `<tr><td colspan="6" style="padding: 18px; text-align: center; color: var(--text-muted);">No parcels found.</td></tr>`;
   }
   return parcels.map(p => `
     <tr style="border-bottom: 1px solid var(--border);">
-      <td style="padding: 12px; font-weight: 600; color: var(--accent-ink);">${p.lrNo}</td>
-      <td style="padding: 12px;"><span class="badge badge-success">${p.partner}</span></td>
-      <td style="padding: 12px;">${p.customerName} (${p.city})<br><span style="font-size: 11px; color: var(--text-muted);">${p.mobile}</span></td>
-      <td style="padding: 12px;">Freight: ${formatCurrency(p.freight)}<br>${p.codAmount > 0 ? 'COD: ' + formatCurrency(p.codAmount) : 'Paid'}</td>
-      <td style="padding: 12px;"><span class="badge ${p.status === 'Delivered' ? 'badge-success' : p.status === 'RTO' ? 'badge-danger' : 'badge-warning'}">${p.status}</span></td>
-      <td style="padding: 12px; display: flex; gap: 6px;">
+      <td style="font-weight: 600; color: var(--accent-ink);">${p.lrNo}</td>
+      <td><span class="badge badge-success">${p.partner}</span></td>
+      <td>${p.customerName} (${p.city})<br><span style="font-size: 11px; color: var(--text-muted);">${p.mobile}</span></td>
+      <td>Freight: ${formatCurrency(p.freight)}<br>${p.codAmount > 0 ? 'COD: ' + formatCurrency(p.codAmount) : 'Paid'}</td>
+      <td><span class="badge ${p.status === 'Delivered' ? 'badge-success' : p.status === 'RTO' ? 'badge-danger' : 'badge-warning'}">${p.status}</span></td>
+      <td style="display: flex; gap: 6px;">
         <button class="btn view-parcel-btn" data-id="${p.id}" style="padding: 4px 8px; font-size: 12px;">View</button>
       </td>
     </tr>
@@ -122,10 +122,10 @@ function bindParcelActions() {
 function openNewParcelModal() {
   const customers = getCustomers();
   const modal = document.createElement("div");
-  modal.style.cssText = "position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 16px; overflow-y: auto;";
+  modal.className = "modal-overlay modal-overlay--scroll";
   
   modal.innerHTML = `
-    <div class="card glass" style="max-width: 600px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 24px;">
+    <div class="modal-card" style="max-width: 600px; width: 100%; max-height: 90vh; overflow-y: auto; ">
       <h3 style="margin-bottom: 16px;">Book Outbound Parcel</h3>
       <form id="parcel-form" style="display: flex; flex-direction: column; gap: 14px;">
         <div style="display: flex; gap: 12px; flex-wrap: wrap;">
@@ -226,11 +226,11 @@ function openNewParcelModal() {
 
 function openParcelDetailModal(p) {
   const modal = document.createElement("div");
-  modal.style.cssText = "position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 16px;";
+  modal.className = "modal-overlay";
   
   modal.innerHTML = `
-    <div class="card glass" style="max-width: 520px; width: 100%; padding: 24px;">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+    <div class="modal-card" style="max-width: 520px; width: 100%; ">
+      <div class="page-header">
         <h3 style="color: var(--accent-ink);">Parcel ${p.lrNo}</h3>
         <span class="badge badge-success">${p.status}</span>
       </div>
@@ -241,7 +241,7 @@ function openParcelDetailModal(p) {
         <div><strong>Freight:</strong> ${formatCurrency(p.freight)} | <strong>COD:</strong> ${formatCurrency(p.codAmount)}</div>
       </div>
       <div style="display: flex; justify-content: flex-end; gap: 10px;">
-        <a href="https://wa.me/91${p.mobile}?text=Your%20parcel%20lr%20is%20${p.lrNo}%20via%20${p.partner}" target="_blank" class="btn" style="background: #25D366; color: #fff;">WhatsApp</a>
+        <a href="https://wa.me/91${p.mobile}?text=Your%20parcel%20lr%20is%20${p.lrNo}%20via%20${p.partner}" target="_blank" class="btn btn-wa">WhatsApp</a>
         <button class="btn btn-primary" id="par-close">Close</button>
       </div>
     </div>

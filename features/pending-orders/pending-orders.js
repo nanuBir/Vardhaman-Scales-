@@ -27,9 +27,9 @@ export function renderPendingOrdersView(containerEl) {
   const customers = getCustomers();
 
   containerEl.innerHTML = `
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
+    <div class="page-header">
       <div>
-        <h2 style="font-size: 20px; font-weight: 600;">Customer Pending Orders</h2>
+        <h2>Customer Pending Orders</h2>
         <p style="color: var(--text-muted); font-size: 13px;">Track advance customer orders for items to be procured or delivered</p>
       </div>
       <button class="btn btn-primary" id="new-po-btn">+ New Pending Order</button>
@@ -40,12 +40,12 @@ export function renderPendingOrdersView(containerEl) {
         <table style="width: 100%; border-collapse: collapse; text-align: left;">
           <thead>
             <tr style="border-bottom: 1px solid var(--border); color: var(--text-muted); font-size: 13px;">
-              <th style="padding: 12px;">Customer</th>
-              <th style="padding: 12px;">Items & Qty</th>
-              <th style="padding: 12px;">Advance Paid</th>
-              <th style="padding: 12px;">Expected Date</th>
-              <th style="padding: 12px;">Status</th>
-              <th style="padding: 12px;">Actions</th>
+              <th>Customer</th>
+              <th>Items & Qty</th>
+              <th>Advance Paid</th>
+              <th>Expected Date</th>
+              <th>Status</th>
+              <th>Actions</th>
             </tr>
           </thead>
           <tbody id="po-tbody">
@@ -62,16 +62,16 @@ export function renderPendingOrdersView(containerEl) {
 
 function renderPendingRows(orders) {
   if (orders.length === 0) {
-    return `<tr><td colspan="6" style="padding: 24px; text-align: center; color: var(--text-muted);">No pending orders found.</td></tr>`;
+    return `<tr><td colspan="6" style="padding: 18px; text-align: center; color: var(--text-muted);">No pending orders found.</td></tr>`;
   }
   return orders.map(o => `
     <tr style="border-bottom: 1px solid var(--border);">
-      <td style="padding: 12px; font-weight: 600;">${o.customerName}<br><span style="font-size: 11px; color: var(--text-muted);">${o.mobile}</span></td>
-      <td style="padding: 12px;">${o.items} (Qty: ${o.qty})</td>
-      <td style="padding: 12px;">${formatCurrency(o.advancePaid)}</td>
-      <td style="padding: 12px; font-size: 13px;">${o.expectedDate}</td>
-      <td style="padding: 12px;"><span class="badge badge-warning">${o.status}</span></td>
-      <td style="padding: 12px;">
+      <td style="font-weight: 600;">${o.customerName}<br><span style="font-size: 11px; color: var(--text-muted);">${o.mobile}</span></td>
+      <td>${o.items} (Qty: ${o.qty})</td>
+      <td>${formatCurrency(o.advancePaid)}</td>
+      <td style="font-size: 13px;">${o.expectedDate}</td>
+      <td><span class="badge badge-warning">${o.status}</span></td>
+      <td>
         <button class="btn btn-primary convert-sale-btn" data-id="${o.id}" style="padding: 4px 8px; font-size: 12px;">Convert to Sale</button>
       </td>
     </tr>
@@ -93,10 +93,10 @@ function bindPOActions() {
 
 function openNewPendingOrderModal(customers) {
   const modal = document.createElement("div");
-  modal.style.cssText = "position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 16px;";
+  modal.className = "modal-overlay";
   
   modal.innerHTML = `
-    <div class="card glass" style="max-width: 500px; width: 100%; padding: 24px;">
+    <div class="modal-card" style="max-width: 500px; width: 100%; ">
       <h3 style="margin-bottom: 16px;">New Pending Customer Order</h3>
       <form id="po-form" style="display: flex; flex-direction: column; gap: 14px;">
         <div>

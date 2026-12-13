@@ -10,7 +10,7 @@ export function renderTrashView(containerEl) {
 
   containerEl.innerHTML = `
     <div style="margin-bottom: 20px;">
-      <h2 style="font-size: 20px; font-weight: 600;">Trash / Recycle Bin</h2>
+      <h2>Trash / Recycle Bin</h2>
       <p style="color: var(--text-muted); font-size: 13px;">Restore soft-deleted records or delete permanently</p>
     </div>
 

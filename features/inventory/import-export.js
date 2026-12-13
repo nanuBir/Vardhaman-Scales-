@@ -4,10 +4,10 @@ import { getProducts } from "./products.js";
 
 export function openImportExportModal() {
   const modal = document.createElement("div");
-  modal.style.cssText = "position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 16px;";
+  modal.className = "modal-overlay";
   
   modal.innerHTML = `
-    <div class="card glass" style="max-width: 500px; width: 100%; padding: 24px;">
+    <div class="modal-card" style="max-width: 500px; width: 100%; ">
       <h3 style="margin-bottom: 16px;">Inventory Import & Export</h3>
       <div style="display: flex; flex-direction: column; gap: 16px;">
         <div>

@@ -14,7 +14,7 @@ export function renderAuditView(containerEl) {
 
   containerEl.innerHTML = `
     <div style="margin-bottom: 20px;">
-      <h2 style="font-size: 20px; font-weight: 600;">System Audit Logs</h2>
+      <h2>System Audit Logs</h2>
       <p style="color: var(--text-muted); font-size: 13px;">Security & operational change trail across users, prices, and records</p>
     </div>
 
@@ -23,21 +23,21 @@ export function renderAuditView(containerEl) {
         <table style="width: 100%; border-collapse: collapse; text-align: left;">
           <thead>
             <tr style="border-bottom: 1px solid var(--border); color: var(--text-muted); font-size: 13px;">
-              <th style="padding: 12px;">Timestamp</th>
-              <th style="padding: 12px;">User</th>
-              <th style="padding: 12px;">Action</th>
-              <th style="padding: 12px;">Record Type</th>
-              <th style="padding: 12px;">Details</th>
+              <th>Timestamp</th>
+              <th>User</th>
+              <th>Action</th>
+              <th>Record Type</th>
+              <th>Details</th>
             </tr>
           </thead>
           <tbody>
             ${mockAuditLogs.map(a => `
               <tr style="border-bottom: 1px solid var(--border);">
-                <td style="padding: 12px; font-size: 12px; color: var(--text-muted);">${new Date(a.at).toLocaleString()}</td>
-                <td style="padding: 12px; font-weight: 500;">${a.user}</td>
-                <td style="padding: 12px;"><span class="badge badge-success">${a.action}</span></td>
-                <td style="padding: 12px;">${a.recordType}</td>
-                <td style="padding: 12px; font-size: 13px;">${a.details}</td>
+                <td style="font-size: 12px; color: var(--text-muted);">${new Date(a.at).toLocaleString()}</td>
+                <td style="font-weight: 500;">${a.user}</td>
+                <td><span class="badge badge-success">${a.action}</span></td>
+                <td>${a.recordType}</td>
+                <td style="font-size: 13px;">${a.details}</td>
               </tr>
             `).join("")}
           </tbody>

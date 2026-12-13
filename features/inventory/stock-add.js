@@ -18,11 +18,11 @@ export function renderStockAddView(containerEl) {
 
   containerEl.innerHTML = `
     <div style="margin-bottom: 20px;">
-      <h2 style="font-size: 20px; font-weight: 600;">Stock Add (Purchase Entry)</h2>
+      <h2>Stock Add (Purchase Entry)</h2>
       <p style="color: var(--text-muted); font-size: 13px;">Record supplier purchases and add stock to inventory</p>
     </div>
 
-    <div class="card glass" style="padding: 24px; margin-bottom: 24px;">
+    <div class="card glass" style="padding: 18px; margin-bottom: 20px;">
       <form id="purchase-form" style="display: flex; flex-direction: column; gap: 16px;">
         <div style="display: flex; gap: 16px; flex-wrap: wrap;">
           <div style="flex: 2; min-width: 220px;">
@@ -55,12 +55,12 @@ export function renderStockAddView(containerEl) {
               <table style="width: 100%; border-collapse: collapse; text-align: left;" id="purchase-lines-table">
                 <thead>
                   <tr style="border-bottom: 1px solid var(--border); font-size: 12px; color: var(--text-muted);">
-                    <th style="padding: 8px;">Product</th>
-                    <th style="padding: 8px;">Qty</th>
-                    <th style="padding: 8px;">Purchase Price (₹)</th>
-                    <th style="padding: 8px;">Selling Price (₹)</th>
-                    <th style="padding: 8px;">Total (₹)</th>
-                    <th style="padding: 8px;"></th>
+                    <th>Product</th>
+                    <th>Qty</th>
+                    <th>Purchase Price (₹)</th>
+                    <th>Selling Price (₹)</th>
+                    <th>Total (₹)</th>
+                    <th></th>
                   </tr>
                 </thead>
                 <tbody id="purchase-tbody">
@@ -152,16 +152,16 @@ function renderPurchaseLines(products, lines) {
 
   tbody.innerHTML = lines.map((l, idx) => `
     <tr style="border-bottom: 1px solid var(--border);">
-      <td style="padding: 8px;">
+      <td>
         <select class="line-prod" data-idx="${idx}" style="font-size: 12px; width: 100%;">
           ${products.map(p => `<option value="${p.id}" ${p.id === l.productId ? 'selected' : ''}>${p.name} (SKU: ${p.sku})</option>`).join("")}
         </select>
       </td>
-      <td style="padding: 8px;"><input type="number" class="line-qty" data-idx="${idx}" value="${l.qty}" min="1" style="width: 70px; font-size: 12px;"></td>
-      <td style="padding: 8px;"><input type="number" class="line-purchase" data-idx="${idx}" value="${l.purchasePrice}" style="width: 90px; font-size: 12px;"></td>
-      <td style="padding: 8px;"><input type="number" class="line-selling" data-idx="${idx}" value="${l.sellingPrice}" style="width: 90px; font-size: 12px;"></td>
-      <td style="padding: 8px; font-weight: 600;">${formatCurrency(l.purchasePrice * l.qty)}</td>
-      <td style="padding: 8px;"><button type="button" class="btn remove-line" data-idx="${idx}" style="padding: 2px 6px; font-size: 11px;">✕</button></td>
+      <td><input type="number" class="line-qty" data-idx="${idx}" value="${l.qty}" min="1" style="width: 70px; font-size: 12px;"></td>
+      <td><input type="number" class="line-purchase" data-idx="${idx}" value="${l.purchasePrice}" style="width: 90px; font-size: 12px;"></td>
+      <td><input type="number" class="line-selling" data-idx="${idx}" value="${l.sellingPrice}" style="width: 90px; font-size: 12px;"></td>
+      <td style="font-weight: 600;">${formatCurrency(l.purchasePrice * l.qty)}</td>
+      <td><button type="button" class="btn remove-line" data-idx="${idx}" style="padding: 2px 6px; font-size: 11px;">✕</button></td>
     </tr>
   `).join("");
 

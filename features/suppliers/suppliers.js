@@ -28,9 +28,9 @@ export function getSuppliersList() { return mockSuppliersList; }
 
 export function renderSuppliersView(containerEl) {
   containerEl.innerHTML = `
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
+    <div class="page-header">
       <div>
-        <h2 style="font-size: 20px; font-weight: 600;">Suppliers Management</h2>
+        <h2>Suppliers Management</h2>
         <p style="color: var(--text-muted); font-size: 13px;">Manage supplier accounts, payables, and purchase ledgers</p>
       </div>
       <button class="btn btn-primary" id="add-sup-btn">+ Add Supplier</button>
@@ -41,11 +41,11 @@ export function renderSuppliersView(containerEl) {
         <table style="width: 100%; border-collapse: collapse; text-align: left;">
           <thead>
             <tr style="border-bottom: 1px solid var(--border); color: var(--text-muted); font-size: 13px;">
-              <th style="padding: 12px;">Supplier Name</th>
-              <th style="padding: 12px;">Contact Person</th>
-              <th style="padding: 12px;">Mobile</th>
-              <th style="padding: 12px;">Payable Balance</th>
-              <th style="padding: 12px;">Actions</th>
+              <th>Supplier Name</th>
+              <th>Contact Person</th>
+              <th>Mobile</th>
+              <th>Payable Balance</th>
+              <th>Actions</th>
             </tr>
           </thead>
           <tbody id="sup-tbody">
@@ -62,15 +62,15 @@ export function renderSuppliersView(containerEl) {
 
 function renderSupplierRows(suppliers) {
   if (suppliers.length === 0) {
-    return `<tr><td colspan="5" style="padding: 24px; text-align: center; color: var(--text-muted);">No suppliers found.</td></tr>`;
+    return `<tr><td colspan="5" style="padding: 18px; text-align: center; color: var(--text-muted);">No suppliers found.</td></tr>`;
   }
   return suppliers.map(s => `
     <tr style="border-bottom: 1px solid var(--border);">
-      <td style="padding: 12px; font-weight: 600;">${s.name}</td>
-      <td style="padding: 12px;">${s.contactPerson || 'N/A'}</td>
-      <td style="padding: 12px;">${s.mobile}</td>
-      <td style="padding: 12px;"><span style="color: ${s.payableBalance > 0 ? 'var(--warning)' : 'var(--success)'}; font-weight: 600;">${formatCurrency(s.payableBalance || 0)}</span></td>
-      <td style="padding: 12px;">
+      <td style="font-weight: 600;">${s.name}</td>
+      <td>${s.contactPerson || 'N/A'}</td>
+      <td>${s.mobile}</td>
+      <td><span style="color: ${s.payableBalance > 0 ? 'var(--warning)' : 'var(--success)'}; font-weight: 600;">${formatCurrency(s.payableBalance || 0)}</span></td>
+      <td>
         <button class="btn view-sup-btn" data-id="${s.id}" style="padding: 4px 8px; font-size: 12px;">Profile</button>
       </td>
     </tr>
@@ -88,10 +88,10 @@ function bindSupplierActions() {
 
 function openSupplierModal() {
   const modal = document.createElement("div");
-  modal.style.cssText = "position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 16px;";
+  modal.className = "modal-overlay";
   
   modal.innerHTML = `
-    <div class="card glass" style="max-width: 500px; width: 100%; padding: 24px;">
+    <div class="modal-card" style="max-width: 500px; width: 100%; ">
       <h3 style="margin-bottom: 16px;">Add New Supplier</h3>
       <form id="sup-form" style="display: flex; flex-direction: column; gap: 14px;">
         <div>
@@ -146,11 +146,11 @@ function openSupplierModal() {
 
 function openSupplierProfileModal(s) {
   const modal = document.createElement("div");
-  modal.style.cssText = "position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 16px;";
+  modal.className = "modal-overlay";
   
   modal.innerHTML = `
-    <div class="card glass" style="max-width: 550px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 24px;">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+    <div class="modal-card" style="max-width: 550px; width: 100%; max-height: 90vh; overflow-y: auto; ">
+      <div class="page-header">
         <h3 style="color: var(--accent-ink);">${s.name}</h3>
         <span class="badge badge-warning">Supplier</span>
       </div>

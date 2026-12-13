@@ -19,13 +19,13 @@ export function renderMoneyReport(containerEl) {
   const totalPayable = suppliers.reduce((sum, s) => sum + (s.payableBalance || 0), 0);
 
   containerEl.innerHTML = `
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px;">
+    <div class="stat-grid">
       <div class="card" style="padding: 16px;">
-        <div style="font-size: 24px; font-weight: 700; color: var(--danger);">${formatCurrency(totalReceivable)}</div>
+        <div style="font-size: var(--font-stat); font-weight: 700; color: var(--danger);">${formatCurrency(totalReceivable)}</div>
         <div style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">Total Customer Receivables (Dues)</div>
       </div>
       <div class="card" style="padding: 16px;">
-        <div style="font-size: 24px; font-weight: 700; color: var(--warning);">${formatCurrency(totalPayable)}</div>
+        <div style="font-size: var(--font-stat); font-weight: 700; color: var(--warning);">${formatCurrency(totalPayable)}</div>
         <div style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">Total Supplier Payables</div>
       </div>
     </div>

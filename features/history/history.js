@@ -6,6 +6,8 @@ import { getTickets } from "../service/service.js";
 import { getSales } from "../sales/sales.js";
 import { getParcels } from "../parcels/parcels.js";
 
+let searchJumpBound = false;
+
 export function renderHistoryView(containerEl, preFilterType = "") {
   const tickets = getTickets();
   const sales = getSales();
@@ -25,10 +27,34 @@ export function renderHistoryView(containerEl, preFilterType = "") {
     timelineItems = timelineItems.filter(item => item.type.toLowerCase() === preFilterType.toLowerCase());
   }
 
+  // Query handed over from the global search box (top header).
+  const pendingQuery = (sessionStorage.getItem("sb_search_q") || "").trim();
+  sessionStorage.removeItem("sb_search_q");
+  if (pendingQuery) {
+    const q = pendingQuery.toLowerCase();
+    timelineItems = timelineItems.filter(item =>
+      item.title.toLowerCase().includes(q) ||
+      item.ref.toLowerCase().includes(q) ||
+      item.status.toLowerCase().includes(q)
+    );
+  }
+  const safeQuery = pendingQuery.replace(/"/g, "&quot;").replace(/</g, "&lt;");
+
+  // Re-render when a global search lands while History is already open.
+  if (!searchJumpBound) {
+    searchJumpBound = true;
+    window.addEventListener("shopdesk:search-jump", () => {
+      const app = document.getElementById("app-view");
+      if (app && window.location.hash === "#/history") {
+        renderHistoryView(app);
+      }
+    });
+  }
+
   containerEl.innerHTML = `
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
+    <div class="page-header">
       <div>
-        <h2 style="font-size: 20px; font-weight: 600;">History & Unified Timeline</h2>
+        <h2>History & Unified Timeline</h2>
         <p style="color: var(--text-muted); font-size: 13px;">Complete audit trail across services, sales, parcels, and orders</p>
       </div>
       <button class="btn btn-primary" id="export-history-btn">📥 Export Filtered CSV</button>
@@ -42,7 +68,7 @@ export function renderHistoryView(containerEl, preFilterType = "") {
         <option value="Sale" ${preFilterType === 'Sale' ? 'selected' : ''}>Sale</option>
         <option value="Parcel" ${preFilterType === 'Parcel' ? 'selected' : ''}>Parcel</option>
       </select>
-      <input type="text" id="hist-search" placeholder="Search title, reference..." style="flex: 1; min-width: 200px; font-size: 13px;">
+      <input type="text" id="hist-search" value="${safeQuery}" placeholder="Search title, reference..." style="flex: 1; min-width: 200px; font-size: 13px;">
     </div>
 
     <div class="card">
@@ -50,12 +76,12 @@ export function renderHistoryView(containerEl, preFilterType = "") {
         <table style="width: 100%; border-collapse: collapse; text-align: left;">
           <thead>
             <tr style="border-bottom: 1px solid var(--border); color: var(--text-muted); font-size: 13px;">
-              <th style="padding: 12px;">Timestamp</th>
-              <th style="padding: 12px;">Type</th>
-              <th style="padding: 12px;">Reference #</th>
-              <th style="padding: 12px;">Description</th>
-              <th style="padding: 12px;">Status</th>
-              <th style="padding: 12px;">Amount (₹)</th>
+              <th>Timestamp</th>
+              <th>Type</th>
+              <th>Reference #</th>
+              <th>Description</th>
+              <th>Status</th>
+              <th>Amount (₹)</th>
             </tr>
           </thead>
           <tbody id="history-tbody">
@@ -94,16 +120,16 @@ export function renderHistoryView(containerEl, preFilterType = "") {
 
 function renderHistoryRows(items) {
   if (items.length === 0) {
-    return `<tr><td colspan="6" style="padding: 24px; text-align: center; color: var(--text-muted);">No history records found.</td></tr>`;
+    return `<tr><td colspan="6" style="padding: 18px; text-align: center; color: var(--text-muted);">No history records found.</td></tr>`;
   }
   return items.map(item => `
     <tr style="border-bottom: 1px solid var(--border);">
-      <td style="padding: 12px; font-size: 12px; color: var(--text-muted);">${new Date(item.date).toLocaleString()}</td>
-      <td style="padding: 12px;"><span class="badge badge-success">${item.type}</span></td>
-      <td style="padding: 12px; font-weight: 600; color: var(--accent-ink);">${item.ref}</td>
-      <td style="padding: 12px; font-weight: 500;">${item.title}</td>
-      <td style="padding: 12px;"><span class="badge badge-warning">${item.status}</span></td>
-      <td style="padding: 12px; font-weight: 600;">${item.amount ? formatCurrency(item.amount) : 'N/A'}</td>
+      <td style="font-size: 12px; color: var(--text-muted);">${new Date(item.date).toLocaleString()}</td>
+      <td><span class="badge badge-success">${item.type}</span></td>
+      <td style="font-weight: 600; color: var(--accent-ink);">${item.ref}</td>
+      <td style="font-weight: 500;">${item.title}</td>
+      <td><span class="badge badge-warning">${item.status}</span></td>
+      <td style="font-weight: 600;">${item.amount ? formatCurrency(item.amount) : 'N/A'}</td>
     </tr>
   `).join("");
 }

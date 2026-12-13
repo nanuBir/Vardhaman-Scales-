@@ -40,9 +40,9 @@ export function renderStockLedgerView(containerEl) {
   const products = getProducts();
 
   containerEl.innerHTML = `
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
+    <div class="page-header">
       <div>
-        <h2 style="font-size: 20px; font-weight: 600;">Stock Ledger & Movements</h2>
+        <h2>Stock Ledger & Movements</h2>
         <p style="color: var(--text-muted); font-size: 13px;">Audit trail of all inventory purchases, sales and adjustments</p>
       </div>
       ${state.role === 'owner' || state.role === 'manager' ? `
@@ -55,12 +55,12 @@ export function renderStockLedgerView(containerEl) {
         <table style="width: 100%; border-collapse: collapse; text-align: left;">
           <thead>
             <tr style="border-bottom: 1px solid var(--border); color: var(--text-muted); font-size: 13px;">
-              <th style="padding: 12px;">Date / Time</th>
-              <th style="padding: 12px;">Product</th>
-              <th style="padding: 12px;">Movement Type</th>
-              <th style="padding: 12px;">Quantity</th>
-              <th style="padding: 12px;">Reference / Reason</th>
-              <th style="padding: 12px;">User</th>
+              <th>Date / Time</th>
+              <th>Product</th>
+              <th>Movement Type</th>
+              <th>Quantity</th>
+              <th>Reference / Reason</th>
+              <th>User</th>
             </tr>
           </thead>
           <tbody id="ledger-tbody">
@@ -79,7 +79,7 @@ export function renderStockLedgerView(containerEl) {
 
 function renderLedgerRows(movements) {
   if (movements.length === 0) {
-    return `<tr><td colspan="6" style="padding: 24px; text-align: center; color: var(--text-muted);">No stock movements recorded yet.</td></tr>`;
+    return `<tr><td colspan="6" style="padding: 18px; text-align: center; color: var(--text-muted);">No stock movements recorded yet.</td></tr>`;
   }
 
   return movements.map(m => {
@@ -89,12 +89,12 @@ function renderLedgerRows(movements) {
 
     return `
       <tr style="border-bottom: 1px solid var(--border);">
-        <td style="padding: 12px; font-size: 13px; color: var(--text-muted);">${new Date(m.at).toLocaleString()}</td>
-        <td style="padding: 12px; font-weight: 500;">${m.productName}</td>
-        <td style="padding: 12px;"><span class="badge ${badge}">${m.type}</span></td>
-        <td style="padding: 12px; font-weight: 600; color: ${m.qty > 0 ? 'var(--success)' : 'var(--danger)'};">${m.qty > 0 ? '+' + m.qty : m.qty}</td>
-        <td style="padding: 12px;">${m.ref}</td>
-        <td style="padding: 12px; font-size: 13px;">${m.by}</td>
+        <td style="font-size: 13px; color: var(--text-muted);">${new Date(m.at).toLocaleString()}</td>
+        <td style="font-weight: 500;">${m.productName}</td>
+        <td><span class="badge ${badge}">${m.type}</span></td>
+        <td style="font-weight: 600; color: ${m.qty > 0 ? 'var(--success)' : 'var(--danger)'};">${m.qty > 0 ? '+' + m.qty : m.qty}</td>
+        <td>${m.ref}</td>
+        <td style="font-size: 13px;">${m.by}</td>
       </tr>
     `;
   }).join("");
@@ -102,10 +102,10 @@ function renderLedgerRows(movements) {
 
 function openManualAdjustmentModal(products) {
   const modal = document.createElement("div");
-  modal.style.cssText = "position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 16px;";
+  modal.className = "modal-overlay";
   
   modal.innerHTML = `
-    <div class="card glass" style="max-width: 480px; width: 100%; padding: 24px;">
+    <div class="modal-card" style="max-width: 480px; width: 100%; ">
       <h3 style="margin-bottom: 16px;">Manual Stock Adjustment</h3>
       <form id="adj-form" style="display: flex; flex-direction: column; gap: 14px;">
         <div>

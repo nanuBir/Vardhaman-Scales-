@@ -7,7 +7,7 @@ export function renderNotificationsView(containerEl) {
 
   containerEl.innerHTML = `
     <div style="margin-bottom: 20px;">
-      <h2 style="font-size: 20px; font-weight: 600;">Notifications & Alerts</h2>
+      <h2>Notifications & Alerts</h2>
       <p style="color: var(--text-muted); font-size: 13px;">Low stock alerts, overdue services, and customer approvals</p>
     </div>
 

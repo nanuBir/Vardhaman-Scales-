@@ -4,6 +4,11 @@
    ------------------------------------------------------------
    Light + dark themes. Every visual value used by the app lives
    here — never hardcode a color inside a feature file.
+
+   Scale rules (premium redesign):
+   - 4px spacing grid (--space-*), tight but breathable.
+   - Calm type ramp: 14px body, 18px page title, 19px stat.
+   - No zoom: cards use 12px radius, 16px padding.
    Accessibility: status text uses the *-ink tokens (WCAG AA on
    glass); the base status colors are for fills, borders, icons.
    ============================================================ */
@@ -12,29 +17,59 @@
   color-scheme: light;
 
   /* ---- Base surfaces ------------------------------------------------ */
-  --bg: #F6F1F2;                        /* very light warm rose-grey   */
+  --bg: #F7F3F4;                        /* very light warm rose-grey   */
   --bg-elevated: #FFFFFF;
-  --surface: rgba(255, 255, 255, 0.62); /* liquid glass                */
-  --surface-2: #EDE5E7;
+  --surface: rgba(255, 255, 255, 0.66); /* liquid glass                */
+  --surface-2: #EFE8EA;
   --surface-solid: #FFFFFF;             /* dense tables / print preview */
+  --surface-hover: rgba(142, 47, 63, 0.05);
 
   /* ---- Liquid glass ------------------------------------------------- */
-  --glass-blur: blur(20px) saturate(160%);
-  --glass-border: rgba(255, 255, 255, 0.55);
-  --glass-rim: inset 0 1px 0 rgba(255, 150, 165, 0.45);
-  --glass-glow: 0 12px 40px rgba(74, 21, 32, 0.10);
+  --glass-blur: blur(24px) saturate(170%);
+  --glass-border: rgba(255, 255, 255, 0.6);
+  --glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  --glass-glow: 0 1px 2px rgba(74, 21, 32, 0.04), 0 10px 30px rgba(74, 21, 32, 0.07);
 
   /* ---- Drifting background auras (deep wine -> burgundy) ------------ */
-  --blob-1: rgba(142, 47, 63, 0.16);
-  --blob-2: rgba(74, 21, 32, 0.12);
-  --blob-3: rgba(214, 69, 88, 0.10);
-  --blob-blur: 70px;
+  --blob-1: rgba(142, 47, 63, 0.10);
+  --blob-2: rgba(74, 21, 32, 0.07);
+  --blob-3: rgba(214, 69, 88, 0.06);
+  --blob-blur: 96px;
 
   /* ---- Text --------------------------------------------------------- */
-  --text: #1D1214;
-  --text-muted: #6E5A5E;
+  --text: #191013;
+  --text-muted: #6B595D;
+  --text-subtle: #8A7A7E;
   --text-on-accent: #FFFFFF;
   --text-on-dark: #F7ECEE;
+
+  /* ---- Type ramp ---------------------------------------------------- */
+  --font-body: 14px;
+  --font-page-title: 18px;
+  --font-hero: 22px;
+  --font-section-title: 13px;
+  --font-stat: 19px;
+  --font-small: 12px;
+  --font-tiny: 10.5px;
+  --leading: 1.45;
+
+  /* ---- Spacing scale (4px grid) ------------------------------------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+
+  /* ---- App chrome --------------------------------------------------- */
+  --sidebar-w: 236px;
+  --header-h: 56px;
+  --mobile-header-h: 52px;
+  --bottom-nav-h: 62px;
+  --content-max: 1320px;
+  --content-pad: 28px;
 
   /* ---- Accent: deep burgundy / wine red ----------------------------- */
   --accent: #8E2F3F;
@@ -42,32 +77,34 @@
   --accent-pressed: #6F2230;
   --accent-rgb: 142, 47, 63;            /* for rgba(var(--accent-rgb), a) */
   --accent-ink: #8E2F3F;                /* accent-colored text (AA)    */
-  --accent-soft: rgba(142, 47, 63, 0.12);
-  --accent-glow: rgba(214, 69, 88, 0.35);
-  --accent-glow-strong: rgba(214, 69, 88, 0.55);
-  --accent-rim: rgba(214, 69, 88, 0.22);
+  --accent-soft: rgba(142, 47, 63, 0.10);
+  --accent-softer: rgba(142, 47, 63, 0.06);
+  --accent-glow: rgba(214, 69, 88, 0.30);
+  --accent-glow-strong: rgba(214, 69, 88, 0.45);
+  --accent-rim: rgba(214, 69, 88, 0.20);
 
   /* ---- Primary button ----------------------------------------------- */
   --btn-primary-bg: linear-gradient(135deg, var(--accent-hover), var(--accent-pressed));
   --btn-primary-color: #FFFFFF;
-  --btn-primary-shadow: 0 4px 14px var(--accent-glow);
-  --btn-primary-shadow-hover: 0 8px 22px var(--accent-glow-strong);
-  --btn-hover-brightness: 1.08;
+  --btn-primary-shadow: 0 2px 8px var(--accent-glow);
+  --btn-primary-shadow-hover: 0 6px 18px var(--accent-glow-strong);
+  --btn-hover-brightness: 1.07;
 
   /* ---- Status: fills / icons (base) + text (ink, AA) ---------------- */
   --success: #2E7D32;
   --success-ink: #2E7D32;
-  --success-soft: rgba(46, 125, 50, 0.14);
+  --success-soft: rgba(46, 125, 50, 0.12);
   --warning: #ED6C02;
   --warning-ink: #8A4B00;
-  --warning-soft: rgba(237, 108, 2, 0.14);
+  --warning-soft: rgba(237, 108, 2, 0.12);
   --danger: #D13438;                    /* destructive, clearly != accent */
   --danger-ink: #B02A2F;
-  --danger-soft: rgba(209, 52, 56, 0.12);
-  --danger-ring: rgba(209, 52, 56, 0.45);
+  --danger-soft: rgba(209, 52, 56, 0.10);
+  --danger-ring: rgba(209, 52, 56, 0.40);
   --info: #0288D1;
   --info-ink: #01689E;
-  --info-soft: rgba(2, 136, 209, 0.12);
+  --info-soft: rgba(2, 136, 209, 0.10);
+  --wa: #25D366;                        /* WhatsApp brand action      */
 
   /* ---- Charts ------------------------------------------------------- */
   --chart-1: var(--accent);             /* primary series              */
@@ -80,22 +117,29 @@
   --chart-neutral: #8A7A7E;
   --chart-up: #2E9E5B;
   --chart-down: #D13438;
-  --chart-grid: rgba(29, 18, 20, 0.08);
-  --chart-text: #6E5A5E;
+  --chart-grid: rgba(25, 16, 19, 0.07);
+  --chart-text: #6B595D;
 
   /* ---- Borders, focus, controls ------------------------------------- */
-  --border: var(--glass-border);
-  --border-strong: rgba(142, 47, 63, 0.22);
-  --focus-ring: rgba(214, 69, 88, 0.35);
+  --border: rgba(29, 18, 20, 0.08);
+  --border-strong: rgba(142, 47, 63, 0.20);
+  --focus-ring: rgba(214, 69, 88, 0.28);
   --switch-off: #E2D6D9;
   --switch-knob: #FFFFFF;
 
   /* ---- Shape, elevation, motion ------------------------------------- */
-  --radius-sm: 10px;
-  --radius: 16px;
-  --radius-lg: 24px;
-  --shadow: 0 4px 20px rgba(142, 47, 63, 0.08);
-  --transition: 180ms cubic-bezier(0.4, 0, 0.2, 1);
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+  --shadow: 0 1px 2px rgba(74, 21, 32, 0.05), 0 8px 24px rgba(74, 21, 32, 0.06);
+  --shadow-lift: 0 2px 4px rgba(74, 21, 32, 0.05), 0 16px 40px rgba(74, 21, 32, 0.12);
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition: 160ms var(--ease);
+  --transition-slow: 260ms var(--ease-out);
 }
 
 [data-theme="dark"] {
@@ -103,56 +147,59 @@
 
   --bg: #12080A;                        /* near-black, red undertone   */
   --bg-elevated: #1E0F13;
-  --surface: rgba(48, 18, 24, 0.55);
+  --surface: rgba(48, 18, 24, 0.58);
   --surface-2: #2A141A;
   --surface-solid: #1E0F13;
+  --surface-hover: rgba(255, 150, 165, 0.06);
 
-  --glass-border: rgba(255, 150, 165, 0.25);
-  --glass-rim: inset 0 1px 0 rgba(255, 150, 165, 0.35);
-  --glass-glow: 0 12px 44px rgba(0, 0, 0, 0.50);
+  --glass-border: rgba(255, 150, 165, 0.18);
+  --glass-rim: inset 0 1px 0 rgba(255, 150, 165, 0.22);
+  --glass-glow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 14px 40px rgba(0, 0, 0, 0.4);
 
-  --blob-1: rgba(142, 47, 63, 0.45);
-  --blob-2: rgba(74, 21, 32, 0.55);
-  --blob-3: rgba(214, 69, 88, 0.22);
-  --blob-blur: 80px;
+  --blob-1: rgba(142, 47, 63, 0.42);
+  --blob-2: rgba(74, 21, 32, 0.50);
+  --blob-3: rgba(214, 69, 88, 0.20);
+  --blob-blur: 90px;
 
   --text: #F7ECEE;
   --text-muted: #B79CA2;
+  --text-subtle: #8F7A80;
 
   --accent: #C2415A;
   --accent-hover: #D9546C;
   --accent-pressed: #9E2F45;
   --accent-rgb: 194, 65, 90;
   --accent-ink: #E4697F;                /* 6.0:1 on bg, 5.4:1 on cards  */
-  --accent-soft: rgba(194, 65, 90, 0.18);
-  --accent-glow: rgba(255, 90, 110, 0.40);
-  --accent-glow-strong: rgba(255, 90, 110, 0.55);
-  --accent-rim: rgba(255, 150, 165, 0.35);
+  --accent-soft: rgba(194, 65, 90, 0.16);
+  --accent-softer: rgba(194, 65, 90, 0.09);
+  --accent-glow: rgba(255, 90, 110, 0.32);
+  --accent-glow-strong: rgba(255, 90, 110, 0.48);
+  --accent-rim: rgba(255, 150, 165, 0.28);
 
   /* White label on --accent-hover (#D9546C) is only 3.9:1, so the dark
      gradient starts at --accent (5.0:1); hover adds glow + lift instead. */
   --btn-primary-bg: linear-gradient(135deg, var(--accent), var(--accent-pressed));
-  --btn-primary-shadow: 0 4px 16px var(--accent-glow);
-  --btn-primary-shadow-hover: 0 8px 26px var(--accent-glow-strong);
-  --btn-hover-brightness: 1.10;
+  --btn-primary-shadow: 0 2px 10px var(--accent-glow);
+  --btn-primary-shadow-hover: 0 6px 20px var(--accent-glow-strong);
+  --btn-hover-brightness: 1.08;
 
   --success: #43A047;
   --success-ink: #6FD37A;
-  --success-soft: rgba(67, 160, 71, 0.16);
+  --success-soft: rgba(67, 160, 71, 0.14);
   --warning: #FFA726;
   --warning-ink: #FFC46B;
-  --warning-soft: rgba(255, 167, 38, 0.16);
+  --warning-soft: rgba(255, 167, 38, 0.14);
   --danger: #FF6B6B;
   --danger-ink: #FF9A9A;
-  --danger-soft: rgba(255, 107, 107, 0.14);
-  --danger-ring: rgba(255, 107, 107, 0.45);
+  --danger-soft: rgba(255, 107, 107, 0.12);
+  --danger-ring: rgba(255, 107, 107, 0.40);
   --info: #29B6F6;
   --info-ink: #7FD4FF;
-  --info-soft: rgba(41, 182, 246, 0.14);
+  --info-soft: rgba(41, 182, 246, 0.12);
 
   --chart-1: var(--accent);
   --chart-2: #E58AA0;
-  --chart-3: #6F2230;
+  --chart-3: #8E2F3F;
   --chart-4: #B79CA2;
   --chart-5: #8A7A7E;
   --chart-profit: var(--success);
@@ -160,13 +207,15 @@
   --chart-neutral: #B79CA2;
   --chart-up: #4FD07F;
   --chart-down: #FF6B6B;
-  --chart-grid: rgba(255, 150, 165, 0.12);
+  --chart-grid: rgba(255, 150, 165, 0.10);
   --chart-text: #B79CA2;
 
-  --border-strong: rgba(255, 150, 165, 0.30);
-  --focus-ring: rgba(255, 90, 110, 0.45);
+  --border: rgba(255, 150, 165, 0.10);
+  --border-strong: rgba(255, 150, 165, 0.26);
+  --focus-ring: rgba(255, 90, 110, 0.36);
   --switch-off: #3A1C22;
   --switch-knob: #FFFFFF;
 
-  --shadow: 0 4px 20px rgba(0, 0, 0, 0.40);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 30px rgba(0, 0, 0, 0.35);
+  --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.4), 0 18px 46px rgba(0, 0, 0, 0.5);
 }
