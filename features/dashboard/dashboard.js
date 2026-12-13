@@ -5,6 +5,7 @@
 // ============================================================
 import { store } from "../../core/state.js";
 import { formatCurrency } from "../../core/utils.js";
+import { checkPermission } from "../../core/permissions.js";
 import { buildKpiRow } from "../reports/charts/kpi-row.js";
 import { createChartCard, destroyAllCharts } from "../reports/charts/chart-card.js";
 import { getReportContext } from "../reports/charts/report-context.js";
@@ -65,7 +66,8 @@ function todayStats(ctx) {
       value: formatCurrency(today?.salesRevenue || 0),
       sub: `${today?.salesCount || 0} invoices`,
       href: "#/sales",
-      tone: "accent"
+      tone: "accent",
+      roles: ["owner", "manager", "staff"]
     },
     {
       label: "Open services",
@@ -80,19 +82,20 @@ function todayStats(ctx) {
       sub: ctx.metrics.demo ? "Demo data on" : "After cost & expenses",
       href: "#/reports",
       tone: (today?.profit || 0) >= 0 ? "success" : "danger",
-      ownerOnly: true
+      roles: ["owner"]
     },
     {
       label: "Outstanding dues",
       value: formatCurrency(dues),
       sub: "Across all invoices",
       href: "#/customers",
-      tone: "danger"
+      tone: "danger",
+      roles: ["owner", "manager"]
     }
   ];
 }
 
-function attentionItems(ctx) {
+function attentionItems(ctx, role) {
   const today = startOfDay(new Date());
   const items = [];
 
@@ -109,30 +112,32 @@ function attentionItems(ctx) {
       });
     });
 
-  ctx.all.parcels
-    .filter((p) => !p.deliveredAt && p.expectedDate && startOfDay(p.expectedDate) < today)
-    .slice(0, 2)
-    .forEach((p) => {
-      const days = Math.round((today - startOfDay(p.expectedDate)) / 86400000);
-      items.push({
-        href: "#/parcels",
-        title: `${p.lrNo} · ${p.partner}`,
-        meta: `${p.city} — ${days}d late`,
-        tone: "warning"
+  if (role !== "engineer") {
+    ctx.all.parcels
+      .filter((p) => !p.deliveredAt && p.expectedDate && startOfDay(p.expectedDate) < today)
+      .slice(0, 2)
+      .forEach((p) => {
+        const days = Math.round((today - startOfDay(p.expectedDate)) / 86400000);
+        items.push({
+          href: "#/parcels",
+          title: `${p.lrNo} · ${p.partner}`,
+          meta: `${p.city} — ${days}d late`,
+          tone: "warning"
+        });
       });
-    });
 
-  ctx.all.orders
-    .filter((o) => o.status !== "Delivered" && o.status !== "Cancelled" && o.expectedDate)
-    .slice(0, 2)
-    .forEach((o) => {
-      items.push({
-        href: "#/pending-orders",
-        title: `${o.customerName} · ${o.items}`,
-        meta: `Expected ${new Date(`${o.expectedDate}T00:00:00`).toLocaleDateString("en-IN", { day: "2-digit", month: "short" })}`,
-        tone: "accent"
+    ctx.all.orders
+      .filter((o) => o.status !== "Delivered" && o.status !== "Cancelled" && o.expectedDate)
+      .slice(0, 2)
+      .forEach((o) => {
+        items.push({
+          href: "#/pending-orders",
+          title: `${o.customerName} · ${o.items}`,
+          meta: `Expected ${new Date(`${o.expectedDate}T00:00:00`).toLocaleDateString("en-IN", { day: "2-digit", month: "short" })}`,
+          tone: "accent"
+        });
       });
-    });
+  }
 
   return items;
 }
@@ -171,12 +176,20 @@ export function renderDashboardView(containerEl) {
       <section class="card dash-actions">
         <h3 style="font-size:16px; margin-bottom:14px;">Quick actions</h3>
         <div class="dash-actions__grid">
-          <a href="#/service" class="dash-action"><i data-lucide="wrench" size="22"></i><span>New service</span></a>
-          <a href="#/sales" class="dash-action"><i data-lucide="shopping-cart" size="22"></i><span>New sale</span></a>
-          <a href="#/inventory" class="dash-action"><i data-lucide="package" size="22"></i><span>Stock add</span></a>
-          <a href="#/parcels" class="dash-action"><i data-lucide="truck" size="22"></i><span>Parcels</span></a>
-          <a href="#/reports" class="dash-action"><i data-lucide="bar-chart-3" size="22"></i><span>Full reports</span></a>
-          ${isOwner ? '<a href="#/settings" class="dash-action"><i data-lucide="settings" size="22"></i><span>Demo data</span></a>' : ""}
+          ${[
+            { href: "#/service", icon: "wrench", label: "New service", module: "service" },
+            { href: "#/sales", icon: "shopping-cart", label: "New sale", module: "sales" },
+            { href: "#/inventory", icon: "package", label: "Stock add", module: "inventory" },
+            { href: "#/parcels", icon: "truck", label: "Parcels", module: "parcels" },
+            { href: "#/reports", icon: "bar-chart-3", label: "Full reports", module: "reports" },
+            { href: "#/settings", icon: "settings", label: "Demo data", module: "settings" }
+          ]
+            .filter((action) => checkPermission(role, action.module))
+            .map((action) => `
+              <a href="${action.href}" class="dash-action">
+                <i data-lucide="${action.icon}" size="22"></i><span>${action.label}</span>
+              </a>`)
+            .join("")}
         </div>
       </section>
     </div>
@@ -208,7 +221,7 @@ export function renderDashboardView(containerEl) {
     `;
 
     todaySlot.innerHTML = todayStats(ctx)
-      .filter((stat) => isOwner || !stat.ownerOnly)
+      .filter((stat) => !stat.roles || stat.roles.includes(role))
       .map((stat) => `
         <a class="quick-stat" href="${stat.href}" data-tone="${stat.tone}">
           <span class="quick-stat__label">${escapeHtml(stat.label)}</span>
@@ -222,7 +235,10 @@ export function renderDashboardView(containerEl) {
 
     destroyCards();
     chartsSlot.innerHTML = "";
-    const ids = DASHBOARD_CHARTS.filter((id) => isOwner || !CHART_BY_ID[id]?.chart.meta.ownerOnly);
+    const candidateIds = role === "engineer"
+      ? ["service-status", "turnaround"]
+      : DASHBOARD_CHARTS;
+    const ids = candidateIds.filter((id) => isOwner || !CHART_BY_ID[id]?.chart.meta.ownerOnly);
 
     ids.forEach((id) => {
       const entry = CHART_BY_ID[id];
@@ -238,7 +254,7 @@ export function renderDashboardView(containerEl) {
       }
     });
 
-    const attention = attentionItems(ctx);
+    const attention = attentionItems(ctx, role);
     attentionSlot.innerHTML = `
       <div class="dash-attention__head">
         <h3 style="font-size:16px;">Needs attention</h3>
