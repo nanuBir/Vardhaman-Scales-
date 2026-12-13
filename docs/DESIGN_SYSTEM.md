@@ -161,3 +161,52 @@ styles/print.css        print-only black & white rules
 core/theme.js           light/dark switch + meta theme-color sync
 core/chart-theme.js     Chart.js palette from tokens
 ```
+
+## 9. Analytics & Charts
+
+The Reports and Dashboard screens share one component set, so charts never drift apart.
+
+### Structure
+```
+features/reports/charts/
+├── chart-utils.js        date/money helpers, CSV, tooltips, colour helpers
+├── report-context.js     merges stores + demo data, builds & caches dailyStats
+├── chart-card.js         card shell: info tooltip, fullscreen, PNG/CSV, skeleton/empty
+├── reference-lines.js    local Chart.js plugins (zero line, today, 80%, candles, waterfall)
+├── sparkline.js          SVG sparkline for KPI cards
+├── kpi-row.js            animated KPI cards with change arrows
+├── range-bar.js          sticky 7D/30D/90D/1Y/Custom + compare toggle
+├── catalog.js            grouped chart registry + role filtering
+└── <one file per chart>
+```
+
+### Chart card anatomy
+1. Title + `i` info tooltip (plain-language explanation of the metric).
+2. Filter row (optional): engineer/status, partner, bars/candles, etc.
+3. Chart body: 280–330px canvas by default; hand-written HTML/SVG charts grow naturally.
+4. Extra strip (optional): P&L summary numbers, legend.
+5. Footer: range, row counts and method notes.
+6. Actions: `PNG`, `CSV`, fullscreen (Esc closes).
+
+### Visual rules
+* Every chart reads colours from `getChartTheme()` (tokens only) and re-renders on `shopdesk:theme-changed`.
+* Burgundy palette: accent → rose → muted wine → warm grey; profit green / loss red are reserved for P&L, aging and waterfalls.
+* Cards are glass surfaces (`.chart-card`) on the same tokens as `.card`, with `backdrop-filter` and the standard rim/glow.
+* KPI cards use `--success-ink` / `--danger-ink` for changes (never raw green/red text).
+* Gantt bars choose black or white label text via `readableTextColor()` so amber/blue bars stay readable.
+* All grids are `minmax(min(100%, …), 1fr)`; nothing can force horizontal page scroll. Gantt and heatmap scroll inside their own containers with sticky row labels.
+
+### States & motion
+* Skeleton shimmer while a range is loading, then Chart.js grow/draw animation (750ms).
+* Every chart has an explicit empty state with a next step (“load demo data / widen range”).
+* KPI numbers count up; `prefers-reduced-motion` disables shimmer, count-up and hover lifts.
+
+### Export behaviour
+* Canvas charts export the exact rendered canvas as PNG.
+* Gantt/heatmap (HTML charts) have no canvas, so PNG exports a clean table snapshot of the same CSV data (title, period, rows) — useful for WhatsApp sharing.
+* CSV always matches the chart’s underlying rows, including hidden “Others” buckets.
+
+### Adding a chart
+1. Create `features/reports/charts/my-chart.js` exporting `meta` (`id`, `title`, `sub`, `info`, `group`, `height`, `wide`, `ownerOnly`) and `render(card, ctx)`.
+2. Use `card.createChart(config, csv)` for Chart.js or `card.setCustom(html, binder, csv)` for HTML/SVG.
+3. Register it in `catalog.js`; the reports page, dashboard picker and role filtering pick it up automatically.

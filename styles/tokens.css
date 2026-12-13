@@ -40,6 +40,7 @@
   --accent: #8E2F3F;
   --accent-hover: #A33A4C;
   --accent-pressed: #6F2230;
+  --accent-rgb: 142, 47, 63;            /* for rgba(var(--accent-rgb), a) */
   --accent-ink: #8E2F3F;                /* accent-colored text (AA)    */
   --accent-soft: rgba(142, 47, 63, 0.12);
   --accent-glow: rgba(214, 69, 88, 0.35);
@@ -76,6 +77,9 @@
   --chart-5: #B79CA2;                   /* light warm grey             */
   --chart-profit: var(--success);
   --chart-loss: var(--danger);
+  --chart-neutral: #8A7A7E;
+  --chart-up: #2E9E5B;
+  --chart-down: #D13438;
   --chart-grid: rgba(29, 18, 20, 0.08);
   --chart-text: #6E5A5E;
 
@@ -118,6 +122,7 @@
   --accent: #C2415A;
   --accent-hover: #D9546C;
   --accent-pressed: #9E2F45;
+  --accent-rgb: 194, 65, 90;
   --accent-ink: #E4697F;                /* 6.0:1 on bg, 5.4:1 on cards  */
   --accent-soft: rgba(194, 65, 90, 0.18);
   --accent-glow: rgba(255, 90, 110, 0.40);
@@ -152,6 +157,9 @@
   --chart-5: #8A7A7E;
   --chart-profit: var(--success);
   --chart-loss: var(--danger);
+  --chart-neutral: #B79CA2;
+  --chart-up: #4FD07F;
+  --chart-down: #FF6B6B;
   --chart-grid: rgba(255, 150, 165, 0.12);
   --chart-text: #B79CA2;
 

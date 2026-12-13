@@ -10,6 +10,8 @@ export function setTheme(theme) {
   document.documentElement.setAttribute("data-theme", theme);
   localStorage.setItem("sb_theme", theme);
   syncMetaThemeColor();
+  // Charts and sparklines bake in CSS token colors, so let views redraw.
+  document.dispatchEvent(new CustomEvent("shopdesk:theme-changed", { detail: { theme } }));
 }
 
 export function toggleTheme() {

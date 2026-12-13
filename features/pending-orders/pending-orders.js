@@ -19,6 +19,10 @@ let mockPendingOrders = [
   }
 ];
 
+export function getPendingOrders() {
+  return mockPendingOrders;
+}
+
 export function renderPendingOrdersView(containerEl) {
   const customers = getCustomers();
 

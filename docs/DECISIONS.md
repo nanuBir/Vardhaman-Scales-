@@ -13,3 +13,17 @@
 4. **Destructive actions are outlined**, never gradient, so `--danger` can't be confused with the burgundy primary action.
 5. **Animated auras**: Three blurred burgundy blobs (`styles/background.css`) drift behind the glass at `z-index: 0`; `.app-container` sits at `z-index: 1`. Disabled under `prefers-reduced-motion`.
 6. **Charts are token-driven**: `core/chart-theme.js` reads the CSS variables at render time (primary = accent, rose `#E58AA0`, muted wine `#6F2230`, warm greys; profit = green, loss = danger).
+
+## Analytics Phase — Reports & Dashboard
+
+1. **One file per chart**: every chart lives in `features/reports/charts/` with a `meta` + `render(card, ctx)` contract. `catalog.js` is the only registry, so the reports page, dashboard and role filtering stay in sync.
+2. **Demo data is isolated, never mixed into stores**: `core/demo-data.js` generates 60 days of seeded records (sales, services, parcels, orders, expenses, products, customers, suppliers) into `localStorage` under `sb_demo_v1`, all tagged `isDemo: true`. Only `report-context.js` merges real + demo arrays for analytics. “Remove demo data” deletes just that key, so real records are untouched even if the user is mid-session.
+3. **dailyStats summaries with signatures**: `report-context.js` builds a 400-day per-day summary (revenue, COGS, expenses, cash in/out, open/close/high/low) once per data signature and caches it in memory + `localStorage` (`sb_daily_stats_v1`). Range/compare changes slice the cached days instead of re-scanning every collection; contexts are memoised (LRU 12) and invalidated on `shopdesk:data-changed`.
+4. **Range changes are debounced twice**: the range bar debounces custom dates/toggles (220ms) and rebuilds on `requestAnimationFrame`, so rapid chip taps never stack chart renders.
+5. **Reference lines are local plugins, not CDN plugins**: zero line, Pareto 80%, ABC 70/90%, today line, candlesticks and waterfall connectors are hand-written `afterDatasetsDraw` plugins in `reference-lines.js`. This keeps a single pinned Chart.js 4.4.1 dependency and offline/PWA safety.
+6. **Candlesticks without a financial plugin**: a hidden line dataset fixes the scale and a custom plugin draws wick + body per day/week; daily/weekly toggle appears only in candle mode.
+7. **Long ranges collapse to weeks**: Daily P&L switches to weekly buckets above 60 days and category revenue switches to weekly buckets between 15–120 days, keeping bars tappable on phones.
+8. **HTML charts still export PNG**: Gantt and heatmap draw no canvas, so their PNG action renders a token-styled table snapshot from the same CSV rows instead of failing.
+9. **Role-aware analytics**: financial charts (`daily-pnl`, `revenue-expense-profit`, `waterfall`, `abc-analysis`, product-profit Pareto) are `ownerOnly`; managers see revenue, sales, service and logistics analytics, and the Net P&L KPI is removed from their row.
+10. **Theme flips re-render charts**: `setTheme()` dispatches `shopdesk:theme-changed`; open Reports/Dashboard views rebuild charts because Chart.js bakes token colours at construction time.
+11. **Dashboard reuses report charts**: `features/dashboard/dashboard.js` pulls specific chart ids from the catalog instead of duplicating chart code, plus a “Needs attention” list (overdue services, late parcels, waiting orders).
